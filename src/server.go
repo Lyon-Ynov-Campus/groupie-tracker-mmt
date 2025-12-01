@@ -6,7 +6,7 @@ import (
 )
 
 func StartServer() {
-	http.HandleFunc("/login", loginHandler)
+	http.HandleFunc("/", loginHandler)
 	http.HandleFunc("/register", registerHandler)
 	fmt.Println("Server lancé sur http://localhost:8080")
 
