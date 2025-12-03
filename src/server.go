@@ -7,7 +7,14 @@ import (
 )
 
 func StartServer() {
-	http.HandleFunc("/", LetterPrint)
+	// http.HandleFunc("/", LetterPrint)
+
+	http.HandleFunc("/routetest", Test)
+
+	//http.HandleFunc("/partie", GestionP)
+	//http.HandleFunc("/answer", Result)
+
+	http.HandleFunc("/", Category)
 
 	fmt.Println("Server lancé sur http://localhost:8080")
 
