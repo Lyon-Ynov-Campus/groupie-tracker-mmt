@@ -7,7 +7,7 @@ import (
 )
 
 func loginHandler(w http.ResponseWriter, r *http.Request) {
-	tmpl, err := template.ParseFiles("./Pages/login.html")
+	tmpl, err := template.ParseFiles("./Pages/login.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -16,7 +16,7 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func registerHandler(w http.ResponseWriter, userInfos *UserInfos) {
-	tmpl, err := template.ParseFiles("./Pages/register.html")
+	tmpl, err := template.ParseFiles("./Pages/register.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -37,7 +37,7 @@ func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserIn
 		userInfos.VerifMDP = true
 	}
 
-	tmpl, err := template.ParseFiles("./Pages/chosegames.html")
+	tmpl, err := template.ParseFiles("./Pages/chosegames.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}

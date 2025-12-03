@@ -6,6 +6,7 @@
     <title>Musica | Inscription</title>
 </head>
 <body>
+    {{ template "header" . }}
     <h1>Bienvenue sur Musica !</h1>
     <form action="/chosegames" method="post">
         {{if eq .VerifMDP false}}
