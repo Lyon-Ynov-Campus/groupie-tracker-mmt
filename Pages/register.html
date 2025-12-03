@@ -8,17 +8,32 @@
 <body>
     <h1>Bienvenue sur Musica !</h1>
     <form action="/chosegames" method="post">
-        <label for="username">Nom d'utilisateur :</label>
-        <input type="text" id="username" name="username" required>
-        <br><br>
-        <label for="email">E-Mail :</label>
-        <input type="text" id="email" name="email" required>
-        <br><br>
-        <label for="password">Mot de passe :</label>
-        <input type="password" id="password" name="password" required>
-        <br><br>
-        <label for="confpassword">Confirmer le mot de passe :</label>
-        <input type="password" id="confpassword" name="confpassword" required>
+        {{if eq .VerifMDP false}}
+            <label for="username">Nom d'utilisateur :</label>
+            <input type="text" id="username" name="username" value="{{.Username}}" required>
+            <br><br>
+            <label for="email">E-Mail :</label>
+            <input type="text" id="email" name="email" value="{{.Email}}" required>
+            <br><br>
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <label for="confpassword">Confirmer le mot de passe :</label>
+            <input type="password" id="confpassword" name="confpassword" required>
+            <p style="color:red;">Les mots de passe ne sont pas identiques. Veuillez réessayer.</p>
+        {{else}}
+            <label for="username">Nom d'utilisateur :</label>
+            <input type="text" id="username" name="username" required>
+            <br><br>
+            <label for="email">E-Mail :</label>
+            <input type="text" id="email" name="email" required>
+            <br><br>
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <label for="confpassword">Confirmer le mot de passe :</label>
+            <input type="password" id="confpassword" name="confpassword" required>
+        {{end}}
         <br><br>
         <input type="submit" value="S'inscrire">
     </form>

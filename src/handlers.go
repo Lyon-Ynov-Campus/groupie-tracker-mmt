@@ -15,20 +15,34 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, nil)
 }
 
-func registerHandler(w http.ResponseWriter, r *http.Request) {
+func registerHandler(w http.ResponseWriter, userInfos *UserInfos) {
 	tmpl, err := template.ParseFiles("./Pages/register.html")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	tmpl.Execute(w, nil)
+	tmpl.Execute(w, userInfos)
 }
 
-func chosegamesHandler(w http.ResponseWriter, r *http.Request) {
+func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.Username = r.FormValue("username")
+	userInfos.Email = r.FormValue("email")
+	userInfos.Password = r.FormValue("password")
+	userInfos.ConfPassword = r.FormValue("confpassword")
+
+	if userInfos.Password != userInfos.ConfPassword {
+		userInfos.VerifMDP = false
+		http.Redirect(w, r, "/register", http.StatusSeeOther)
+	} else {
+		userInfos.VerifMDP = true
+	}
+
 	tmpl, err := template.ParseFiles("./Pages/chosegames.html")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	tmpl.Execute(w, nil)
+	tmpl.Execute(w, userInfos)
+	test(userInfos)
+
 }
