@@ -9,13 +9,22 @@
     {{ template "header" . }}
     <h1>Bienvenue sur Musica !</h1>
     <form action="/checklogin" method="get">
-        <label for="email">E-mail :</label>
-        <input type="text" id="email" name="email" required>
-        <br><br>
-        <label for="password">Mot de passe :</label>
-        <input type="password" id="password" name="password" required>
-        <br><br>
-        <input type="submit" value="Se connecter">
+        {{if eq .AccountError "Email ou mot de passe incorrect"}}
+            <label for="email">E-mail :</label>
+            <input type="text" id="email" name="email" value="{{.Email}}" required>
+            <br><br>
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+            <p style="color:red;">{{.AccountError}}</p>
+        {{else}}
+            <label for="email">E-mail :</label>
+            <input type="text" id="email" name="email" required>
+            <br><br>
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <input type="submit" value="Se connecter">
+        {{end}}
     </form>
     <form action="/register" method="post">
         <input type="submit" value="Créer un compte">

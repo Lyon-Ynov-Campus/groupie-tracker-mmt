@@ -6,13 +6,13 @@ import (
 	"net/http"
 )
 
-func loginHandler(w http.ResponseWriter, r *http.Request) {
+func loginHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	tmpl, err := template.ParseFiles("./Pages/login.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	tmpl.Execute(w, nil)
+	tmpl.Execute(w, userInfos)
 }
 
 func checkloginHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {

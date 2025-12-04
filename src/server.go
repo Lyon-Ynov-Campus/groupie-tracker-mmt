@@ -13,13 +13,16 @@ type UserInfos struct {
 	Wins         int
 	GamesPlayed  int
 	VerifMDP     bool
+	AccountError string
 }
 
 var userInfos UserInfos
 
 func StartServer() {
 	userInfos.VerifMDP = true
-	http.HandleFunc("/", loginHandler)
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		loginHandler(w, r, &userInfos)
+	})
 	http.HandleFunc("/checklogin", func(w http.ResponseWriter, r *http.Request) {
 		checkloginHandler(w, r, &userInfos)
 	})

@@ -57,6 +57,7 @@ func dataLoginCheck(w http.ResponseWriter, r *http.Request, userInfos *UserInfos
 	if bcrypt.CompareHashAndPassword([]byte(comparepassword_hash), []byte(userInfos.Password)) == nil {
 		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
 	} else {
+		userInfos.AccountError = "Email ou mot de passe incorrect"
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
 }
