@@ -15,6 +15,13 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, nil)
 }
 
+func checkloginHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.Email = r.FormValue("email")
+	userInfos.Password = r.FormValue("password")
+
+	dataLoginCheck(w, r, userInfos)
+}
+
 func registerHandler(w http.ResponseWriter, userInfos *UserInfos) {
 	tmpl, err := template.ParseFiles("./Pages/register.html", "./Templates/headerTmpl.html")
 	if err != nil {
@@ -24,7 +31,7 @@ func registerHandler(w http.ResponseWriter, userInfos *UserInfos) {
 	tmpl.Execute(w, userInfos)
 }
 
-func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+func checkregisterHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	userInfos.Username = r.FormValue("username")
 	userInfos.Email = r.FormValue("email")
 	userInfos.Password = r.FormValue("password")
@@ -35,14 +42,16 @@ func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserIn
 		http.Redirect(w, r, "/register", http.StatusSeeOther)
 	} else {
 		userInfos.VerifMDP = true
+		dataRegisterSend(w, r, userInfos)
 	}
+}
 
+func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	tmpl, err := template.ParseFiles("./Pages/chosegames.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
 
 	tmpl.Execute(w, userInfos)
-	test(userInfos)
 
 }

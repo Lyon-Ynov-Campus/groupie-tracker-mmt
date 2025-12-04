@@ -8,7 +8,7 @@
 <body>
     {{ template "header" . }}
     <h1>Bienvenue sur Musica !</h1>
-    <form action="/chosegames" method="post">
+    <form action="/checkregister" method="post">
         {{if eq .VerifMDP false}}
             <label for="username">Nom d'utilisateur :</label>
             <input type="text" id="username" name="username" value="{{.Username}}" required>

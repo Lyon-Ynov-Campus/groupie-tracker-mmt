@@ -20,8 +20,14 @@ var userInfos UserInfos
 func StartServer() {
 	userInfos.VerifMDP = true
 	http.HandleFunc("/", loginHandler)
+	http.HandleFunc("/checklogin", func(w http.ResponseWriter, r *http.Request) {
+		checkloginHandler(w, r, &userInfos)
+	})
 	http.HandleFunc("/register", func(w http.ResponseWriter, r *http.Request) {
 		registerHandler(w, &userInfos)
+	})
+	http.HandleFunc("/checkregister", func(w http.ResponseWriter, r *http.Request) {
+		checkregisterHandler(w, r, &userInfos)
 	})
 	http.HandleFunc("/chosegames", func(w http.ResponseWriter, r *http.Request) {
 		chosegamesHandler(w, r, &userInfos)
