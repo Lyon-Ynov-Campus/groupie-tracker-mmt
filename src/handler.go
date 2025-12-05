@@ -49,7 +49,10 @@ func GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée
 
 func Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas bug entre 2 appelle de func getrandomletter
 	letterRune = GetRandomLetter()
-	http.Redirect(w, r, "/", http.StatusSeeOther)
+
+	tmpl := template.Must(template.ParseFiles("tmpl/struct.html"))
+	tmpl.Execute(w, string(letterRune))
+
 }
 
 type Answer struct { // Struct pour stocker les réps du joueur
@@ -64,14 +67,6 @@ func Category(w http.ResponseWriter, r *http.Request) { // Handler Category
 	letterRune := GetRandomLetter() //appel func tirage de lettre
 	Letter := string(letterRune)    // pr conversion rune->string
 
-	c := Answer{
-		Artiste:           r.FormValue("artiste"),
-		Album:             r.FormValue("album"),
-		GrpMusique:        r.FormValue("groupe"),
-		InstrumentMusique: r.FormValue("instrument"),
-		Feat:              r.FormValue("feat"),
-	}
-	fmt.Println(c) //dans consol
 	tmpl, err := template.ParseFiles("tmpl/struct.html")
 	if err != nil {
 		http.Error(w, "Erreur de chargement", http.StatusInternalServerError)
@@ -84,10 +79,97 @@ func Category(w http.ResponseWriter, r *http.Request) { // Handler Category
 	}
 }
 
-/*func GestionP(w http.ResponseWriter, r *http.Request) {
+var PEC bool = false // Partie En Cours
+var SP chan bool     // Stop Partie
 
-}*/
+func TourDebut(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodPost { // mettre L car envoie post mais html c pas copier coller de stackoverflow internet l.16
+		TourActu = 0 //sinon err la var ne revient pas a 0
+		http.Redirect(w, r, "/routetest", http.StatusSeeOther)
+		return
+	}
+	PEC = true
+	SP = make(chan bool)
 
-func Result(w http.ResponseWriter, r *http.Request) {
+	go func() {
+		select {
+		case <-time.After(20 * time.Second): // mdl  pris de stackoverflow (l. apres and)
+			fmt.Println("Le temps est écoulé = fin de partie")
+			PEC = false
+			SP <- false
+		case <-SP:
+			fmt.Println("Qlq a été + vite")
+			PEC = false
+		}
+	}()
+
+	// Affiche la page HTML "start.html"
+	tmpl := template.Must(template.ParseFiles("tmpl/startparty.html"))
+	tmpl.Execute(w, nil)
+}
+
+func TourEnd(w http.ResponseWriter, r *http.Request) {
+
+	rep := Answer{
+		Artiste:           r.FormValue("artiste"),
+		Album:             r.FormValue("album"),
+		GrpMusique:        r.FormValue("groupe"),
+		InstrumentMusique: r.FormValue("instrument"),
+		Feat:              r.FormValue("feat"),
+	}
+	var player Joueur
+	player.Reponses = append(player.Reponses, rep)
+	Joueurs = append(Joueurs, player)
+
+	if !PEC { // Si le temps écoulé = refus de la validation
+		http.Redirect(w, r, "/fin", http.StatusSeeOther)
+		return
+	}
+
+	SP <- true
+	PEC = false
+
+	tmpl := template.Must(template.ParseFiles("tmpl/configfin.html")) //page fin de manche
+	tmpl.Execute(w, nil)
+
+}
+
+var TourActu int = 0 //manche actuelle
+var MaxTour = 4      // tourmax definit
+
+func TourMaxAtteint() bool { //return car qlq chose en parametre
+	return TourActu >= MaxTour
+}
+
+func VerifTour(w http.ResponseWriter, r *http.Request) {
+	TourActu++
+
+	if TourMaxAtteint() {
+		http.Redirect(w, r, "/fin", http.StatusSeeOther)
+		return
+	}
+	http.Redirect(w, r, "/routetest", http.StatusSeeOther)
+}
+
+func TourMaxAtteintFin(w http.ResponseWriter, r *http.Request) {
+	tmpl := template.Must(template.ParseFiles("tmpl/manchemax.html"))
+	tmpl.Execute(w, nil)
+}
+
+type Joueur struct {
+	// Nom      string
+	Testt    string
+	Reponses []Answer
+	// Score    int
+}
+
+var Joueurs []Joueur
+var joueur Joueur
+
+func Scoreboard(w http.ResponseWriter, r *http.Request) {
+
+	// fmt.Println(Joueurs[0].Reponses)
+	tmpl := template.Must(template.ParseFiles("tmpl/scoreboard.html"))
+	tmpl.Execute(w, Joueurs)
 
 }

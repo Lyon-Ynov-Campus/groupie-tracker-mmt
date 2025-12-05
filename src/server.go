@@ -7,14 +7,15 @@ import (
 )
 
 func StartServer() {
-	// http.HandleFunc("/", LetterPrint)
 
-	http.HandleFunc("/routetest", Test)
-
-	//http.HandleFunc("/partie", GestionP)
-	//http.HandleFunc("/answer", Result)
-
-	http.HandleFunc("/", Category)
+	http.HandleFunc("/", TourDebut)
+	// http.HandleFunc("/startparty", TourDebut)
+	http.HandleFunc("/configfin", TourEnd)
+	http.HandleFunc("/routetest", Test) //redirect de la route a "/"
+	http.HandleFunc("/struct", Category)
+	http.HandleFunc("/veriftour", VerifTour)
+	http.HandleFunc("/fin", TourMaxAtteintFin)
+	http.HandleFunc("/scoreboard", Scoreboard)
 
 	fmt.Println("Server lancé sur http://localhost:8080")
 
@@ -22,4 +23,5 @@ func StartServer() {
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 	log.Fatal(http.ListenAndServe(":8080", nil))
+	// http.HandleFunc("/", LetterPrint)
 }
