@@ -6,10 +6,9 @@
     <title>Musica | Connexion</title>
 </head>
 <body>
-    {{ template "header" . }}
     <h1>Bienvenue sur Musica !</h1>
     <form action="/checklogin" method="get">
-        {{if eq .AccountError "Email ou mot de passe incorrect"}}
+        {{if eq .AccountError "Email ou mot de passe incorrect. Veuillez réessayer."}}
             <label for="email">E-mail :</label>
             <input type="text" id="email" name="email" value="{{.Email}}" required>
             <br><br>
@@ -22,9 +21,9 @@
             <br><br>
             <label for="password">Mot de passe :</label>
             <input type="password" id="password" name="password" required>
-            <br><br>
-            <input type="submit" value="Se connecter">
         {{end}}
+        <br><br>
+        <input type="submit" value="Se connecter">
     </form>
     <form action="/register" method="post">
         <input type="submit" value="Créer un compte">

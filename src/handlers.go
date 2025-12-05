@@ -37,13 +37,14 @@ func checkregisterHandler(w http.ResponseWriter, r *http.Request, userInfos *Use
 	userInfos.Password = r.FormValue("password")
 	userInfos.ConfPassword = r.FormValue("confpassword")
 
-	if userInfos.Password != userInfos.ConfPassword {
-		userInfos.VerifMDP = false
-		http.Redirect(w, r, "/register", http.StatusSeeOther)
-	} else {
-		userInfos.VerifMDP = true
-		dataRegisterSend(w, r, userInfos)
-	}
+	dataRegisterSend(w, r, userInfos)
+}
+
+func logoutHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.Username = ""
+	userInfos.Email = ""
+	userInfos.AccountError = ""
+	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
 func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
