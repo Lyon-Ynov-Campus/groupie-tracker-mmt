@@ -41,10 +41,53 @@ func checkregisterHandler(w http.ResponseWriter, r *http.Request, userInfos *Use
 }
 
 func logoutHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-	userInfos.Username = ""
-	userInfos.Email = ""
-	userInfos.AccountError = ""
+	userInfos.Username,
+		userInfos.EditedUsername,
+		userInfos.Email,
+		userInfos.EditedEmail,
+		userInfos.AccountError =
+		"", "", "", "", "Déconnecté avec succès."
 	http.Redirect(w, r, "/", http.StatusSeeOther)
+}
+
+func editusernameHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.EditedUsername = r.FormValue("editedusername")
+	dataEditUsername(w, r, userInfos)
+	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+}
+
+func editemailHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.EditedEmail = r.FormValue("editedemail")
+	dataEditEmail(w, r, userInfos)
+	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+}
+
+func editpasswordHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.EditedPassword = r.FormValue("editedpassword")
+	userInfos.ConfEditedPassword = r.FormValue("confeditedpassword")
+	dataEditPassword(w, r, userInfos)
+	if userInfos.AccountError == "Mot de passe modifié avec succès." {
+		userInfos.Username,
+			userInfos.EditedUsername,
+			userInfos.Email,
+			userInfos.EditedEmail =
+			"", "", "", ""
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+	}
+
+}
+
+func deleteaccountHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.DeleteAccountPassword = r.FormValue("deleteaccountpassword")
+	dataDeleteAccount(w, r, userInfos)
+	if userInfos.AccountError == "Compte supprimé avec succès." {
+		userInfos.Username,
+			userInfos.EditedUsername,
+			userInfos.Email,
+			userInfos.EditedEmail =
+			"", "", "", ""
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+	}
 }
 
 func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {

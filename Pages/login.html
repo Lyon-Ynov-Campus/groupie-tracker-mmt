@@ -28,6 +28,10 @@
     <form action="/register" method="post">
         <input type="submit" value="Créer un compte">
     </form>
+    
+    {{ if or (eq .AccountError "Compte supprimé avec succès.") (eq .AccountError "Déconnecté avec succès.") (eq .AccountError "Mot de passe modifié avec succès.") }}
+        <p style="color:green;">{{.AccountError}}</p>
+    {{ end }}
 
 </body>
 </html>
