@@ -30,28 +30,11 @@ func GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée
 	return letter
 }
 
-/*func LetterPrint(w http.ResponseWriter, r *http.Request) { // handler pr obtenir L et charger le html
-	letter := string(letterRune) // pr conversion rune->string
-	// fmt.Println(UsedLetters)
-	// vérif si html a pu être chargé
-	tmpl, err := template.ParseFiles("letter.html")
-	if err != nil {
-		http.Error(w, "Erreur de chargement", http.StatusInternalServerError)
-		return
-	}
-	// vérif si template a pu être exécuté
-	err = tmpl.Execute(w, letter) //injection dans {{.}} de letter.html
-	if err != nil {
-		http.Error(w, "Erreur d'execution", http.StatusInternalServerError)
-	}
-
-}*/
-
 func Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas bug entre 2 appelle de func getrandomletter
 	letterRune = GetRandomLetter()
 
-	tmpl := template.Must(template.ParseFiles("tmpl/struct.html"))
-	tmpl.Execute(w, string(letterRune))
+	tmpl := template.Must(template.ParseFiles("tmpl/struct.html")) //pr qu'il soit lu et executé
+	tmpl.Execute(w, string(letterRune))                            // tmpl {{.}}
 
 }
 
@@ -84,15 +67,15 @@ var SP chan bool     // Stop Partie
 
 func TourDebut(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost { // mettre L car envoie post mais html c pas copier coller de stackoverflow internet l.16
-		TourActu = 0 //sinon err la var ne revient pas a 0
-		http.Redirect(w, r, "/routetest", http.StatusSeeOther)
+		TourActu = 0                                           //sinon err la var ne revient pas a 0
+		http.Redirect(w, r, "/routetest", http.StatusSeeOther) //redirection sur la route /routetest
 		return
 	}
 	PEC = true
-	SP = make(chan bool)
+	SP = make(chan bool) //canal pr heure (stackoverflow)
 
-	go func() {
-		select {
+	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)
+		select { // opération envoyer ou respective via canaux (internet golangdocs)
 		case <-time.After(20 * time.Second): // mdl  pris de stackoverflow (l. apres and)
 			fmt.Println("Le temps est écoulé = fin de partie")
 			PEC = false
@@ -103,14 +86,14 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 		}
 	}()
 
-	// Affiche la page HTML "start.html"
+	// affiche page HTML "startparty.html"
 	tmpl := template.Must(template.ParseFiles("tmpl/startparty.html"))
 	tmpl.Execute(w, nil)
 }
 
 func TourEnd(w http.ResponseWriter, r *http.Request) {
 
-	rep := Answer{
+	rep := Answer{ //pr rep dnas e scoreboard
 		Artiste:           r.FormValue("artiste"),
 		Album:             r.FormValue("album"),
 		GrpMusique:        r.FormValue("groupe"),
@@ -118,10 +101,10 @@ func TourEnd(w http.ResponseWriter, r *http.Request) {
 		Feat:              r.FormValue("feat"),
 	}
 	var player Joueur
-	player.Reponses = append(player.Reponses, rep)
+	player.Reponses = append(player.Reponses, rep) //ajout des rep des J
 	Joueurs = append(Joueurs, player)
 
-	if !PEC { // Si le temps écoulé = refus de la validation
+	if !PEC { // si le temps écoulé = refus de la validation
 		http.Redirect(w, r, "/fin", http.StatusSeeOther)
 		return
 	}
@@ -168,7 +151,6 @@ var joueur Joueur
 
 func Scoreboard(w http.ResponseWriter, r *http.Request) {
 
-	// fmt.Println(Joueurs[0].Reponses)
 	tmpl := template.Must(template.ParseFiles("tmpl/scoreboard.html"))
 	tmpl.Execute(w, Joueurs)
 
