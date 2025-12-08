@@ -39,6 +39,9 @@ func StartServer() {
 	http.HandleFunc("/logout", func(w http.ResponseWriter, r *http.Request) {
 		logoutHandler(w, r, &userInfos)
 	})
+	http.HandleFunc("/editaccount", func(w http.ResponseWriter, r *http.Request) {
+		editaccountHandler(w, r, &userInfos)
+	})
 	http.HandleFunc("/editusername", func(w http.ResponseWriter, r *http.Request) {
 		editusernameHandler(w, r, &userInfos)
 	})

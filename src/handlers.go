@@ -50,6 +50,15 @@ func logoutHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos)
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
+func editaccountHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	tmpl, err := template.ParseFiles("./Pages/account.html", "./Templates/headerTmpl.html")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	tmpl.Execute(w, userInfos)
+}
+
 func editusernameHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	userInfos.EditedUsername = r.FormValue("editedusername")
 	dataEditUsername(w, r, userInfos)
