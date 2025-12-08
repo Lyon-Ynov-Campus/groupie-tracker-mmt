@@ -8,28 +8,28 @@
 </head>
 <body>
      <h1>Scoreboard</h1>
-    {{range .}}
+     <a class="btn" href="/startparty">Rejouer une partie</a>
+    {{range .}} <br>
     <div class="joueur">
-        {{ .Reponses }}
+        {{ .Reponses }} 
         <!--<h2>{{.Nom}}</h2>
-
-        <div class="score">Score total : {{.Score}}</div>-->
-
-        <h3>Réponses :</h3>
-        {{range .Reponses}}
-            <p>Artiste : {{.Artiste}}</p><br>
-            <p>Album : {{.Album}}</p><br>
-            <p>Groupe : {{.GrpMusique}}</p><br>
-            <p>Instrument : {{.InstrumentMusique}}</p><br>
-            <p>Feat : {{.Feat}}</p><br>
-    <hr>
-
-        {{end}}
         
-    </div>
+        <div class="score">Score total : {{.Score}}</div>-->
+        
+        <h3>Réponses :</h3>
+        <!-- {{range .Reponses}}
+        <p>Artiste : {{.Artiste}}</p><br>
+        <p>Album : {{.Album}}</p><br>
+        <p>Groupe : {{.GrpMusique}}</p><br>
+        <p>Instrument : {{.InstrumentMusique}}</p><br>
+            <p>Feat : {{.Feat}}</p><br>
+            
+            
+            {{end}} -->
+            
+        </div>
     {{end}}
-
-    <a class="btn" href="/startparty">Rejouer une partie</a>
+        
 
 </body>
 </html>

@@ -113,7 +113,7 @@ func TourEnd(w http.ResponseWriter, r *http.Request) {
 	PEC = false
 
 	tmpl := template.Must(template.ParseFiles("tmpl/configfin.html")) //page fin de manche
-	tmpl.Execute(w, nil)
+	tmpl.Execute(w, nil)                                              // renvoi de données ?
 
 }
 
