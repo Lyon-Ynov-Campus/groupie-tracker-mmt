@@ -7,12 +7,6 @@ import (
 	"log"
 	musica "musica/src"
 	"net/http"
-)
-
-import (
-	"log"
-	"net/http"
-
 	appconfig "musica/src/config"
 )
 
@@ -48,4 +42,5 @@ func main() {
 	}
 	fmt.Println("données reçues :", result)
 }
+
 
