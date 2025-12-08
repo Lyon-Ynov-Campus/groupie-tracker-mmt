@@ -5,11 +5,10 @@ import (
 	"net/http"
 )
 
-func StartServer() {
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Hello World !")
-	})
+func StartServer() { // local donc pas besoin de clé
+
+	http.HandleFunc("/", pageA)
 	fmt.Println("Server lancé sur http://localhost:8080")
 
-	http.ListenAndServe(":8080", nil)
+	http.ListenAndServe(":8000", nil)
 }
