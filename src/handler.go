@@ -18,6 +18,6 @@ func pageA(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-/*func Getmusic(w http.ResponseWriter, r *http.Request) {
-	requests.get("https://api.spotify.com/v1/tracks/{11dFghVXANMlKmJXsNCbNl}")
-}*/
+func Getmusic(w http.ResponseWriter, r *http.Request) {
+
+}

@@ -1,19 +1,10 @@
 package main
 
 import (
-	"encoding/json"
-	"fmt"
-	"io"
 	"log"
 	musica "musica/src"
-	"net/http"
-)
-
-import (
-	"log"
-	"net/http"
-
 	appconfig "musica/src/config"
+	"net/http"
 )
 
 func main() {
@@ -29,8 +20,7 @@ func main() {
 	log.Println("Server listening on http://127.0.0.1:8000")
 	log.Fatal(http.ListenAndServe(":8000", nil))
 
-
-	url := "https://api.spotify.com/v1/tracks/{11dFghVXANMlKmJXsNCbNl}"
+	/*url := "https://api.spotify.com/v1/tracks/{11dFghVXANMlKmJXsNCbNl}"
 
 	resp, err := http.Get(url) //envoi de la requete get
 	if err != nil {
@@ -46,6 +36,5 @@ func main() {
 	if err := json.Unmarshal(body, &result); err != nil { // pointeru pr savoir ou mettre les données // golang json
 		log.Fatal("erreur json :", err)
 	}
-	fmt.Println("données reçues :", result)
+	fmt.Println("données reçues :", result)*/
 }
-
