@@ -12,7 +12,7 @@ import (
 func main() {
 	musica.StartServer()
 
-	url := " api.spotify.com/v1/tracks/{11dFghVXANMlKmJXsNCbNl}"
+	url := "https://api.spotify.com/v1/tracks/{11dFghVXANMlKmJXsNCbNl}"
 
 	resp, err := http.Get(url) //envoi de la requete get
 	if err != nil {
