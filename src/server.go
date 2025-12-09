@@ -8,7 +8,15 @@ import (
 
 func StartServer() { // local donc pas besoin de clé
 
-	http.HandleFunc("/", pageA)
+	http.HandleFunc("/", TourDebut)
+	// http.HandleFunc("/startparty", TourDebut)
+	http.HandleFunc("/configfin", TourEnd)
+	http.HandleFunc("/routetest", Test) //redirect de la route a "/"
+	http.HandleFunc("/struct", Category)
+	http.HandleFunc("/veriftour", VerifTour)
+	http.HandleFunc("/fin", TourMaxAtteintFin)
+	http.HandleFunc("/scoreboard", Scoreboard)
+
 	fmt.Println("Server lancé sur http://localhost:8080")
 
 	fs := http.FileServer(http.Dir("static"))
