@@ -49,6 +49,7 @@ func TourMaxAtteint2() bool {
 }
 
 func Veriftour2(w http.ResponseWriter, r *http.Request) {
+
 	nom := r.FormValue("nom")
 	scoreboard = append(scoreboard, Reponse{Nom: nom})
 
@@ -66,13 +67,14 @@ func FinM(w http.ResponseWriter, r *http.Request) {
 }
 
 func Scoreboard2(w http.ResponseWriter, r *http.Request) {
+
 	tmpl, err := template.ParseFiles("page/scoreboard.html")
 	if err != nil {
 		http.Error(w, "erreur chargement ", http.StatusInternalServerError)
 		return
 	}
 
-	err = tmpl.Execute(w, Scoreboard2)
+	err = tmpl.Execute(w, scoreboard)
 	if err != nil {
 		http.Error(w, "erreur exécution", http.StatusInternalServerError)
 	}
