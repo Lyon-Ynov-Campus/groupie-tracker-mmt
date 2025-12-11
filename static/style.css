@@ -212,3 +212,105 @@ a.btn:hover {
     transform: scale(1.05);
 }
 
+/* --- RESET SIMPLE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* --- PAGE --- */
+body {
+    background: #f5f5f5;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* --- BOUTON REJOUER --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #4a90e2;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #357ac9;
+}
+
+/* --- BLOC JOUEUR --- */
+.joueur {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* --- UNE RÉPONSE --- */
+.reponse {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.reponse:last-child {
+    border-bottom: none;
+}
+
+/* --- TEXTE DE LA RÉPONSE --- */
+.reponse p {
+    margin: 0;
+    font-size: 16px;
+    flex: 1;
+}
+
+/* --- BOUTONS DE SCORE --- */
+.score-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.score-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: 0.2s;
+}
+
+/* Couleurs des scores */
+.score-0 {
+    background: #d9534f; /* rouge */
+}
+.score-1 {
+    background: #f0ad4e; /* orange */
+}
+.score-2 {
+    background: #5cb85c; /* vert */
+}
+
+/* Hover */
+.score-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Bouton sélectionné */
+.score-btn.selected {
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.2);
+}
