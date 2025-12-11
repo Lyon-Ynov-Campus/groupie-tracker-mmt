@@ -1,0 +1,213 @@
+/* 🌟 Mise en page générale */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #333;
+}
+
+/* 🧩 Titre principal */
+h1 {
+    font-size: 2.8em;
+    margin-bottom: 0.5em;
+    color: #2c3e50;
+}
+
+/* 🗣️ Paragraphes */
+p {
+    font-size: 1.2em;
+    margin: 0.5em 0;
+}
+
+/* 🧵 Formulaire */
+form {
+    margin-top: 2em;
+}
+
+/* 🚀 Bouton stylé */
+button {
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    padding: 0.8em 2em;
+    font-size: 1.1em;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #f50057;
+    transform: scale(1.05);
+}
+
+/* 🌈 Fond et mise en page */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #e0f7fa);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    text-align: center;
+}
+
+/* 🎯 Titre */
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 1em;
+    color: #2c3e50;
+}
+
+/* 🧾 Formulaire */
+form {
+    background-color: white;
+    padding: 2em;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 500px;
+}
+
+/* 🏷️ Labels */
+label {
+    display: block;
+    margin-top: 1em;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* 🧠 Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 0.6em;
+    margin-top: 0.3em;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* 🚀 Bouton Valider */
+input[type="submit"] {
+    margin-top: 2em;
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    padding: 0.8em 2em;
+    font-size: 1.1em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #f50057;
+    transform: scale(1.05);
+}
+
+/* 🌅 Mise en page générale */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #333;
+}
+
+/* 🏁 Titre */
+h1 {
+    font-size: 2.6em;
+    margin-bottom: 0.5em;
+    color: #2c3e50;
+}
+
+/* 📝 Paragraphes */
+p {
+    font-size: 1.2em;
+    margin: 0.4em 0;
+}
+
+/* 🎮 Bouton "Rejouer une partie" */
+a {
+    display: inline-block;
+    margin-top: 2em;
+    background-color: #ff4081;
+    color: white;
+    text-decoration: none;
+    padding: 0.8em 2em;
+    font-size: 1.1em;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+a:hover {
+    background-color: #f50057;
+    transform: scale(1.05);
+}
+
+/* 🌈 Mise en page générale */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #e0f7fa);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #333;
+}
+
+/* 🏁 Titre */
+h1 {
+    font-size: 2.6em;
+    margin-bottom: 0.5em;
+    color: #2c3e50;
+}
+
+/* 📝 Texte */
+p {
+    font-size: 1.2em;
+    margin: 0.4em 0;
+}
+
+/* 🎮 Bouton "Rejouer une partie" */
+a.btn {
+    display: inline-block;
+    margin-top: 2em;
+    background-color: #ff4081;
+    color: white;
+    text-decoration: none;
+    padding: 0.8em 2em;
+    font-size: 1.1em;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+a.btn:hover {
+    background-color: #f50057;
+    transform: scale(1.05);
+}

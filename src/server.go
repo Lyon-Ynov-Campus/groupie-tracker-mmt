@@ -1,9 +1,13 @@
 package musica
 
 import (
-	"fmt"
+	"log"
 	"net/http"
+
+	appconfig "musica/src/API_config"
 )
+
+const serverAddr = "127.0.0.1:8000"
 
 type UserInfos struct {
 	Username              string
@@ -24,6 +28,7 @@ type UserInfos struct {
 var userInfos UserInfos
 
 func StartServer() {
+
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		loginHandler(w, r, &userInfos)
 	})
@@ -58,7 +63,37 @@ func StartServer() {
 		chosegamesHandler(w, r, &userInfos)
 	})
 
-	fmt.Println("Server lancé sur http://localhost:8080")
+	http.HandleFunc("/pb", PB_TourDebut)
+	http.HandleFunc("/pb_startparty", PB_TourDebut)
+	http.HandleFunc("/pb_configfin", PB_TourEnd)
+	http.HandleFunc("/pb_routetest", PB_Test)
+	http.HandleFunc("/pb_struct", PB_Category)
+	http.HandleFunc("/pb_veriftour", PB_VerifTour)
+	http.HandleFunc("/pb_fin", PB_TourMaxAtteintFin)
+	http.HandleFunc("/pb_scoreboard", PB_Scoreboard)
 
-	http.ListenAndServe(":8080", nil)
+	http.HandleFunc("/spot_login", appconfig.HandleLogin)
+	http.HandleFunc("/spot_callback", appconfig.HandleCallback)
+	http.HandleFunc("/spot_me", appconfig.HandleMe)
+
+	//handler := enforceCanonicalHost(mux)
+
+	fs := http.FileServer(http.Dir("static"))
+	http.Handle("/static/", http.StripPrefix("/static/", fs))
+
+	log.Printf("Server listening on http://localhost:8000")
+	http.ListenAndServe(":8000", nil)
 }
+
+// func enforceCanonicalHost(next http.Handler) http.Handler {
+// 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+// 		host := r.Host
+// 		if strings.EqualFold(host, serverAddr) {
+// 			next.ServeHTTP(w, r)
+// 			return
+// 		}
+
+// 		target := "http://" + serverAddr + r.URL.RequestURI()
+// 		http.Redirect(w, r, target, http.StatusTemporaryRedirect)
+// 	})
+// }

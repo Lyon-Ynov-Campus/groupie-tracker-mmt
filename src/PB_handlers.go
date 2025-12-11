@@ -8,13 +8,38 @@ import (
 	"time"
 )
 
+type Answer struct { // Struct pour stocker les réps du joueur
+	Artiste           string
+	Album             string
+	GrpMusique        string
+	InstrumentMusique string
+	Feat              string
+}
+
+type Joueur struct {
+	// Nom      string
+	Testt    string
+	Reponses []Answer
+	// Score    int
+}
+
+var Joueurs []Joueur
+
+//var joueur Joueur
+
 // fonction pr lettre au hasard
 var UsedLetters = map[rune]bool{}                         // variable qui mémorise les lettres déjà utilisées (Les maps en golang internet)
 var rng = rand.New(rand.NewSource(time.Now().UnixNano())) // Générateur du hasard basé sur heure pr - de répetion (ligne de DelftStack)
 var alphabet = []rune("ABCDEFGHIJKLMNOPQRSTUVWXYZ")       //alphabet en rune pr faciliter conversion de string vers rune, len = 26
 var letterRune rune
 
-func GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée grâce au random
+var PEC bool = false // Partie En Cours
+var SP chan bool     // Stop Partie
+
+var TourActu int = 0 //manche actuelle
+var MaxTour = 4      // tourmax definit
+
+func PB_GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée grâce au random
 	if len(UsedLetters) >= len(alphabet) { //si nbr de lettres déjà utilisées (len(UserLetters)) est sup ou égal au nbr T de lettre de l'alphabet (len(alphabet))
 		UsedLetters = map[rune]bool{} //on créer une nvl table de correspondance (map) vide
 	}
@@ -30,27 +55,19 @@ func GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée
 	return letter
 }
 
-func Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas bug entre 2 appelle de func getrandomletter
-	letterRune = GetRandomLetter()
+func PB_Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas bug entre 2 appelle de func getrandomletter
+	letterRune = PB_GetRandomLetter()
 
-	tmpl := template.Must(template.ParseFiles("tmpl/struct.html")) //pr qu'il soit lu et executé
-	tmpl.Execute(w, string(letterRune))                            // tmpl {{.}}
+	tmpl := template.Must(template.ParseFiles("PB_pages/struct.html")) //pr qu'il soit lu et executé
+	tmpl.Execute(w, string(letterRune))                                // tmpl {{.}}
 
 }
 
-type Answer struct { // Struct pour stocker les réps du joueur
-	Artiste           string
-	Album             string
-	GrpMusique        string
-	InstrumentMusique string
-	Feat              string
-}
+func PB_Category(w http.ResponseWriter, r *http.Request) { // Handler Category
+	letterRune := PB_GetRandomLetter() //appel func tirage de lettre
+	Letter := string(letterRune)       // pr conversion rune->string
 
-func Category(w http.ResponseWriter, r *http.Request) { // Handler Category
-	letterRune := GetRandomLetter() //appel func tirage de lettre
-	Letter := string(letterRune)    // pr conversion rune->string
-
-	tmpl, err := template.ParseFiles("tmpl/struct.html")
+	tmpl, err := template.ParseFiles("PB_pages/struct.html")
 	if err != nil {
 		http.Error(w, "Erreur de chargement", http.StatusInternalServerError)
 		return
@@ -62,13 +79,10 @@ func Category(w http.ResponseWriter, r *http.Request) { // Handler Category
 	}
 }
 
-var PEC bool = false // Partie En Cours
-var SP chan bool     // Stop Partie
-
-func TourDebut(w http.ResponseWriter, r *http.Request) {
+func PB_TourDebut(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost { // mettre L car envoie post mais html c pas copier coller de stackoverflow internet l.16
-		TourActu = 0                                           //sinon err la var ne revient pas a 0
-		http.Redirect(w, r, "/routetest", http.StatusSeeOther) //redirection sur la route /routetest
+		TourActu = 0                                              //sinon err la var ne revient pas a 0
+		http.Redirect(w, r, "/pb_routetest", http.StatusSeeOther) //redirection sur la route /routetest
 		return
 	}
 	PEC = true
@@ -87,11 +101,11 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 	}()
 
 	// affiche page HTML "startparty.html"
-	tmpl := template.Must(template.ParseFiles("tmpl/startparty.html"))
+	tmpl := template.Must(template.ParseFiles("PB_pages/startparty.html"))
 	tmpl.Execute(w, nil)
 }
 
-func TourEnd(w http.ResponseWriter, r *http.Request) {
+func PB_TourEnd(w http.ResponseWriter, r *http.Request) {
 
 	rep := Answer{ //pr rep dnas e scoreboard
 		Artiste:           r.FormValue("artiste"),
@@ -105,54 +119,40 @@ func TourEnd(w http.ResponseWriter, r *http.Request) {
 	Joueurs = append(Joueurs, player)
 
 	if !PEC { // si le temps écoulé = refus de la validation
-		http.Redirect(w, r, "/fin", http.StatusSeeOther)
+		http.Redirect(w, r, "/pb_fin", http.StatusSeeOther)
 		return
 	}
 
 	SP <- true
 	PEC = false
 
-	tmpl := template.Must(template.ParseFiles("tmpl/configfin.html")) //page fin de manche
-	tmpl.Execute(w, nil)                                              // renvoi de données ?
+	tmpl := template.Must(template.ParseFiles("PB_pages/configfin.html")) //page fin de manche
+	tmpl.Execute(w, nil)                                                  // renvoi de données ?
 
 }
-
-var TourActu int = 0 //manche actuelle
-var MaxTour = 4      // tourmax definit
 
 func TourMaxAtteint() bool { //return car qlq chose en parametre
 	return TourActu >= MaxTour
 }
 
-func VerifTour(w http.ResponseWriter, r *http.Request) {
+func PB_VerifTour(w http.ResponseWriter, r *http.Request) {
 	TourActu++
 
 	if TourMaxAtteint() {
-		http.Redirect(w, r, "/fin", http.StatusSeeOther)
+		http.Redirect(w, r, "/pb_fin", http.StatusSeeOther)
 		return
 	}
-	http.Redirect(w, r, "/routetest", http.StatusSeeOther)
+	http.Redirect(w, r, "/pb_routetest", http.StatusSeeOther)
 }
 
-func TourMaxAtteintFin(w http.ResponseWriter, r *http.Request) {
-	tmpl := template.Must(template.ParseFiles("tmpl/manchemax.html"))
+func PB_TourMaxAtteintFin(w http.ResponseWriter, r *http.Request) {
+	tmpl := template.Must(template.ParseFiles("PB_pages/manchemax.html"))
 	tmpl.Execute(w, nil)
 }
 
-type Joueur struct {
-	// Nom      string
-	Testt    string
-	Reponses []Answer
-	// Score    int
-}
+func PB_Scoreboard(w http.ResponseWriter, r *http.Request) {
 
-var Joueurs []Joueur
-
-//var joueur Joueur
-
-func Scoreboard(w http.ResponseWriter, r *http.Request) {
-
-	tmpl := template.Must(template.ParseFiles("tmpl/scoreboard.html"))
+	tmpl := template.Must(template.ParseFiles("PB_pages/scoreboard.html"))
 	tmpl.Execute(w, Joueurs)
 
 }

@@ -1,6 +1,8 @@
 package main
 
-import musica "musica/src"
+import (
+	musica "musica/src"
+)
 
 func main() {
 	musica.StartServer()

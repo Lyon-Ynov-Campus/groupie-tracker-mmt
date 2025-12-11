@@ -7,7 +7,7 @@ import (
 )
 
 func loginHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-	tmpl, err := template.ParseFiles("./Pages/login.html", "./Templates/headerTmpl.html")
+	tmpl, err := template.ParseFiles("./Main_pages/login.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -23,7 +23,7 @@ func checkloginHandler(w http.ResponseWriter, r *http.Request, userInfos *UserIn
 }
 
 func registerHandler(w http.ResponseWriter, userInfos *UserInfos) {
-	tmpl, err := template.ParseFiles("./Pages/register.html", "./Templates/headerTmpl.html")
+	tmpl, err := template.ParseFiles("./Main_pages/register.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -51,7 +51,7 @@ func logoutHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos)
 }
 
 func editaccountHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-	tmpl, err := template.ParseFiles("./Pages/account.html", "./Templates/headerTmpl.html")
+	tmpl, err := template.ParseFiles("./Main_pages/account.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -100,7 +100,7 @@ func deleteaccountHandler(w http.ResponseWriter, r *http.Request, userInfos *Use
 }
 
 func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-	tmpl, err := template.ParseFiles("./Pages/chosegames.html", "./Templates/headerTmpl.html")
+	tmpl, err := template.ParseFiles("./Main_pages/chosegames.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		log.Fatal(err)
 	}
