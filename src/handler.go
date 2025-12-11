@@ -3,7 +3,7 @@ package musica
 import (
 	"fmt"
 	"html/template"
-	"log"
+
 	"math/rand"
 	"net/http"
 	"time"
@@ -157,11 +157,11 @@ func Scoreboard(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func Apoint(w http.ResponseWriter, r *http.Request) {
+/*func Apoint(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("tmpl/point.html")
 	if err != nil {
 		log.Fatal(err)
 	}
 	tmpl.Execute(w, nil)
 	http.Redirect(w, r, "/startparty", http.StatusSeeOther)
-}
+}*/
