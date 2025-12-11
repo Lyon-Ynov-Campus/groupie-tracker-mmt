@@ -68,6 +68,7 @@ var SP chan bool     // Stop Partie
 
 func TourDebut(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost { // mettre L car envoie post mais html c pas copier coller de stackoverflow internet l.16
+
 		TourActu = 0                                           //sinon err la var ne revient pas a 0
 		http.Redirect(w, r, "/routetest", http.StatusSeeOther) //redirection sur la route /routetest
 		return

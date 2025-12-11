@@ -9,7 +9,7 @@ import (
 func StartServer() {
 
 	http.HandleFunc("/", TourDebut)
-	// http.HandleFunc("/startparty", TourDebut)
+	http.HandleFunc("/startparty", TourDebut) //ete en com a voir si prblm
 	http.HandleFunc("/configfin", TourEnd)
 	http.HandleFunc("/routetest", Test) //redirect de la route a "/"
 	http.HandleFunc("/struct", Category)
