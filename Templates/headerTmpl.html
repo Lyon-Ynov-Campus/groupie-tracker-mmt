@@ -1,0 +1,13 @@
+{{ define "header" }}
+<header>
+    <h1>Musica</h1>
+    <nav>
+        <ul>
+            <li><a href="/chosegames">Jeux</a></li>
+            <li><a href="/logout">Logout</a></li>
+            <li>Débug : (Username : {{.Username}}), (Email : {{.Email}}), (Password : {{.Password}}), (Status : {{.Status}}), (Wins : {{.Wins}}), (Games played : {{.GamesPlayed}}), (Error : {{.AccountError}})</li>
+        </ul>
+        <p>Connecté en tant que : <a href="/editaccount">{{.Username}}</a></p>
+    </nav>
+</header>
+{{end}}

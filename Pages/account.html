@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <li><form action="/editusername" method="post">
+                <label for="editedusername">Nouveau nom d'utilisateur :</label>
+                <input type="text" id="editedusername" name="editedusername" required>
+                <input type="submit" value="Valider">
+            </form></li>
+            <li><form action="/editemail" method="post">
+                <label for="editedemail">Nouvel Email :</label>
+                <input type="text" id="editedemail" name="editedemail" required>
+                <input type="submit" value="Valider">
+            </form></li>
+            <li><form action="/editpassword" method="post">
+                <label for="editedpassword">Nouveau mot de passe :</label>
+                <input type="text" id="editedpassword" name="editedpassword" required>
+                <label for="confeditedpassword">Confirmer le nouveau mot de passe :</label>
+                <input type="password" id="confeditedpassword" name="confeditedpassword" required>
+                <input type="submit" value="Valider">
+                {{if eq .AccountError "Les nouveaux mots de passe ne correspondent pas. Veuillez réessayer."}}
+                    <p style="color:red;">{{.AccountError}}</p>
+                {{end}}
+            </form></li>
+            <li><form action="/deleteaccount" method="post">
+                <label for="deleteaccountpassword">Pour supprimer le compte, saisir votre mot de passe :</label>
+                <input type="text" id="deleteaccountpassword" name="deleteaccountpassword" required>
+                <input type="submit" value="Supprimer">
+                {{if eq .AccountError "Mot de passe incorrect. Impossible de supprimer le compte. Veuillez réessayer."}}
+                    <p style="color:red;">{{.AccountError}}</p>
+                {{end}}
+            </form></li>
+</body>
+</html>

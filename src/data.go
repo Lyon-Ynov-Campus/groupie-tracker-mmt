@@ -1,0 +1,163 @@
+package musica
+
+import (
+	"database/sql"
+	"net/http"
+
+	_ "github.com/mattn/go-sqlite3"
+	"golang.org/x/crypto/bcrypt"
+)
+
+func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+
+	if userInfos.Password != userInfos.ConfPassword {
+		userInfos.AccountError = "Les mots de passe ne correspondent pas. Veuillez réessayer."
+		userInfos.Password = ""
+		userInfos.ConfPassword = ""
+		http.Redirect(w, r, "/register", http.StatusSeeOther)
+		return
+	}
+
+	dbstring := "./database.db"
+	db, err := sql.Open("sqlite3", dbstring)
+
+	if err != nil {
+		panic(err)
+	}
+
+	defer db.Close()
+
+	password_hash, err := bcrypt.GenerateFromPassword([]byte(userInfos.Password), bcrypt.DefaultCost)
+	if err != nil {
+		panic(err)
+	}
+
+	createUserTable := `
+		CREATE TABLE IF NOT EXISTS users (
+			id integer not null primary key autoincrement,
+			email text not null unique,
+			username text not null,
+			password_hash text not null,
+			status integer default 1,
+			wins integer default 0,
+			gamesplayed integer default 0
+		);`
+	_, err = db.Exec(createUserTable)
+
+	senddata := `
+		INSERT INTO users (email, username, password_hash) VALUES ('` + userInfos.Email + `', '` + userInfos.Username + `', '` + string(password_hash) + `');
+		`
+	_, err = db.Exec(senddata)
+	if err != nil {
+		userInfos.AccountError = "Cet email est déjà utilisé. Veuillez réessayer."
+		http.Redirect(w, r, "/register", http.StatusSeeOther)
+	} else {
+		userInfos.AccountError = ""
+		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+	}
+	userInfos.Password = ""
+	userInfos.EditedPassword = ""
+	password_hash = nil
+}
+
+func dataLoginCheck(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	dbstring := "./database.db"
+	db, err := sql.Open("sqlite3", dbstring)
+
+	if err != nil {
+		panic(err)
+	}
+
+	defer db.Close()
+
+	var comparepassword_hash string
+	db.QueryRow("SELECT password_hash FROM users WHERE email=?", userInfos.Email).Scan(&comparepassword_hash)
+	db.QueryRow("SELECT username FROM users WHERE email=?", userInfos.Email).Scan(&userInfos.Username)
+
+	if bcrypt.CompareHashAndPassword([]byte(comparepassword_hash), []byte(userInfos.Password)) == nil {
+		userInfos.AccountError = ""
+
+		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+	} else {
+		userInfos.AccountError = "Email ou mot de passe incorrect. Veuillez réessayer."
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+	}
+	userInfos.Password = ""
+	userInfos.EditedPassword = ""
+	comparepassword_hash = ""
+}
+
+func dataEditUsername(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	dbstring := "./database.db"
+	db, err := sql.Open("sqlite3", dbstring)
+
+	_, err = db.Exec("UPDATE users SET username=? WHERE email=?", userInfos.EditedUsername, userInfos.Email)
+	if err != nil {
+		panic(err)
+	}
+	userInfos.Username = userInfos.EditedUsername
+}
+
+func dataEditEmail(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	dbstring := "./database.db"
+	db, err := sql.Open("sqlite3", dbstring)
+
+	_, err = db.Exec("UPDATE users SET email=? WHERE email=?", userInfos.EditedEmail, userInfos.Email)
+	if err != nil {
+		panic(err)
+	}
+	userInfos.Email = userInfos.EditedEmail
+}
+
+func dataEditPassword(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	dbstring := "./database.db"
+	db, err := sql.Open("sqlite3", dbstring)
+
+	if userInfos.EditedPassword != userInfos.ConfEditedPassword {
+		userInfos.AccountError = "Les nouveaux mots de passe ne correspondent pas. Veuillez réessayer."
+		userInfos.EditedPassword = ""
+		userInfos.ConfEditedPassword = ""
+		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+		return
+	}
+
+	editedpassword_hash, err := bcrypt.GenerateFromPassword([]byte(userInfos.EditedPassword), bcrypt.DefaultCost)
+	if err != nil {
+		panic(err)
+	}
+
+	_, err = db.Exec("UPDATE users SET password_hash=? WHERE email=?", string(editedpassword_hash), userInfos.Email)
+	if err != nil {
+		panic(err)
+	}
+	editedpassword_hash = nil
+	userInfos.EditedPassword = ""
+	userInfos.AccountError = "Mot de passe modifié avec succès."
+}
+
+func dataDeleteAccount(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	dbstring := "./database.db"
+	db, err := sql.Open("sqlite3", dbstring)
+
+	if err != nil {
+		panic(err)
+	}
+
+	defer db.Close()
+
+	var comparepassword_hash string
+	db.QueryRow("SELECT password_hash FROM users WHERE email=?", userInfos.Email).Scan(&comparepassword_hash)
+
+	if bcrypt.CompareHashAndPassword([]byte(comparepassword_hash), []byte(userInfos.DeleteAccountPassword)) == nil {
+		_, err = db.Exec("DELETE FROM users WHERE email=?", userInfos.Email)
+		if err != nil {
+			panic(err)
+		}
+		userInfos.AccountError = "Compte supprimé avec succès."
+	} else {
+		userInfos.AccountError = "Mot de passe incorrect. Impossible de supprimer le compte. Veuillez réessayer."
+		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+	}
+	comparepassword_hash = ""
+	userInfos.DeleteAccountPassword = ""
+}
