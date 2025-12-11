@@ -10,13 +10,18 @@
      <h1>Scoreboard</h1>
      
      {{range .}}
-     <br>
+    
      <div class="joueur">
          {{range .Reponses}}
-         <p>{{.}}</p>
+        <p>Artiste : {{.Artiste}}</p><br>
+        <p>Album : {{.Album}}</p><br>
+        <p>Groupe : {{.GrpMusique}}</p><br>
+        <p>Instrument : {{.InstrumentMusique}}</p><br>
+            <p>Feat : {{.Feat}}</p><br>
          {{end}}
         </div>
         {{end}}
+        
         
         <a class="btn" href="/startparty">Rejouer une partie</a>
 
