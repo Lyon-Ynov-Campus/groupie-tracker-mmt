@@ -148,7 +148,7 @@ type Joueur struct {
 
 var Joueurs []Joueur
 
-//var joueur Joueur
+// var joueur Joueur
 
 func Scoreboard(w http.ResponseWriter, r *http.Request) {
 

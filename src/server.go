@@ -8,14 +8,13 @@ import (
 
 func StartServer() { // local donc pas besoin de clé
 
-	http.HandleFunc("/", TourDebut)
-	// http.HandleFunc("/startparty", TourDebut)
-	http.HandleFunc("/configfin", TourEnd)
-	http.HandleFunc("/routetest", Test) //redirect de la route a "/"
-	http.HandleFunc("/struct", Category)
-	http.HandleFunc("/veriftour", VerifTour)
-	http.HandleFunc("/fin", TourMaxAtteintFin)
-	http.HandleFunc("/scoreboard", Scoreboard)
+	// hub := NewHub()
+	// go hub.Run()
+
+	http.HandleFunc("/", pageA)
+	/*http.HandleFunc("/login", appconfig.HandleLogin)
+	http.HandleFunc("/callback", appconfig.HandleCallback)
+	http.HandleFunc("/me", appconfig.HandleMe)*/
 
 	fmt.Println("Server lancé sur http://localhost:8080")
 
