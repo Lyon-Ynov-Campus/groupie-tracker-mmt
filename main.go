@@ -1,7 +1,13 @@
 package main
 
-import musica "musica/src"
+import (
+	"log"
+
+	musica "musica/src"
+)
 
 func main() {
-	musica.StartServer()
+	if err := musica.StartServer(); err != nil {
+		log.Fatal(err)
+	}
 }

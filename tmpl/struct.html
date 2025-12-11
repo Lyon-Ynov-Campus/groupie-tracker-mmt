@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petit Bac</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <h1>Lettre tirée : {{.}}</h1>
+    <form method="POST" action="/configfin">
+        <input type="hidden" name="lettre" value="{{.}}"> 
+
+            <!-- recopie de petit bac.net pour interieur de input voir mozilla developer place holder -->
+
+        <label>Artiste :</label>
+        <input type="text" name="artiste" placeholder="{{.}}..."><br>
+
+        <label>Album :</label>
+        <input type="text" name="album" placeholder="{{.}}..."><br>
+
+        <label>Groupe de musique :</label>
+        <input type="text" name="groupe" placeholder="{{.}}..."><br>
+
+        <label>Instrument de musique :</label>
+        <input type="text" name="instrument" placeholder="{{.}}..."><br>
+
+        <label>Featuring :</label>
+        <input type="text" name="feat" placeholder="{{.}}..."><br>
+        
+        <input type="submit" value="Valider">
+    </form>
+</body>
+</html>
+
