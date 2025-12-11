@@ -93,6 +93,8 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 
 func TourEnd(w http.ResponseWriter, r *http.Request) {
 
+	nom := r.FormValue("nom")
+
 	rep := Answer{ //pr rep dnas e scoreboard
 		Artiste:           r.FormValue("artiste"),
 		Album:             r.FormValue("album"),
@@ -100,21 +102,17 @@ func TourEnd(w http.ResponseWriter, r *http.Request) {
 		InstrumentMusique: r.FormValue("instrument"),
 		Feat:              r.FormValue("feat"),
 	}
-	var player Joueur
-	player.Reponses = append(player.Reponses, rep) //ajout des rep des J
-	Joueurs = append(Joueurs, player)
-
-	if !PEC { // si le temps écoulé = refus de la validation
-		http.Redirect(w, r, "/fin", http.StatusSeeOther)
-		return
+	for i := range Joueurs {
+		if Joueurs[i].Nom == nom {
+			Joueurs[i].Reponses = append(Joueurs[i].Reponses, rep)
+			break
+		}
 	}
-
 	SP <- true
 	PEC = false
 
 	tmpl := template.Must(template.ParseFiles("tmpl/configfin.html")) //page fin de manche
 	tmpl.Execute(w, nil)                                              // renvoi de données ?
-
 }
 
 var TourActu int = 0 //manche actuelle
@@ -140,7 +138,7 @@ func TourMaxAtteintFin(w http.ResponseWriter, r *http.Request) {
 }
 
 type Joueur struct {
-	// Nom      string
+	Nom      string
 	Testt    string
 	Reponses []Answer
 	// Score    int
