@@ -8,9 +8,7 @@
 </head>
 <body>
      <h1>Scoreboard</h1>
-     
      {{range .}}
-    
      <div class="joueur">
          {{range .Reponses}}
         <p>Artiste : {{.Artiste}}</p><br>
@@ -18,10 +16,15 @@
         <p>Groupe : {{.GrpMusique}}</p><br>
         <p>Instrument : {{.InstrumentMusique}}</p><br>
             <p>Feat : {{.Feat}}</p><br>
+            <div class="score-buttons">
+                        <button class="score-0">0</button>
+                        <button class="score-1">1</button>
+                        <button class="score-2">2</button>
+                    </div>
+                </div>
          {{end}}
         </div>
     {{end}}
-        
         
         <a class="btn" href="/startparty">Rejouer une partie</a>
 
