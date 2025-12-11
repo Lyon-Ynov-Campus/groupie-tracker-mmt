@@ -7,6 +7,9 @@ import (
 
 func StartServer() { // local donc pas besoin de clé
 
+	hub := NewHub()
+	go hub.Run()
+
 	http.HandleFunc("/", pageA)
 	http.HandleFunc("/music", Getmusic)
 	http.HandleFunc("/veriftour", Veriftour2)
