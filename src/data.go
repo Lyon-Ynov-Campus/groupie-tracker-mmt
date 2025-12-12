@@ -117,7 +117,7 @@ func dataEditPassword(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 		userInfos.AccountError = "Les nouveaux mots de passe ne correspondent pas. Veuillez réessayer."
 		userInfos.EditedPassword = ""
 		userInfos.ConfEditedPassword = ""
-		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+		http.Redirect(w, r, "/editaccount", http.StatusSeeOther)
 		return
 	}
 

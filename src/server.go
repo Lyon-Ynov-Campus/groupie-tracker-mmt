@@ -81,8 +81,8 @@ func StartServer() {
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	log.Printf("Server listening on http://localhost:8000")
-	http.ListenAndServe(":8000", nil)
+	log.Printf("Server listening on http://127.0.0.1:8000")
+	http.ListenAndServe(serverAddr, nil)
 }
 
 // func enforceCanonicalHost(next http.Handler) http.Handler {
