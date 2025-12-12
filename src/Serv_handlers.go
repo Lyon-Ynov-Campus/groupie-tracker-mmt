@@ -99,6 +99,25 @@ func deleteaccountHandler(w http.ResponseWriter, r *http.Request, userInfos *Use
 	}
 }
 
+func roomsHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	tmpl, err := template.ParseFiles("./Main_pages/rooms.html", "./Templates/headerTmpl.html")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	tmpl.Execute(w, userInfos)
+}
+
+func createroomHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+
+	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+}
+
+func checkroomcodeHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+
+	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+}
+
 func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	tmpl, err := template.ParseFiles("./Main_pages/chosegames.html", "./Templates/headerTmpl.html")
 	if err != nil {

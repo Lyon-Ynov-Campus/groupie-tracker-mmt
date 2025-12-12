@@ -8,7 +8,8 @@
 </head>
 <body>
     {{ template "header" . }}
-    <h1>Choisissez un jeu :</h1>
+    <h1>Choisissez un jeu   </h1>
+    <p>Code de la salle : </p>
     <form action="/login" method="post">
         <button type="submit">Blind test</button>
     </form>
@@ -17,8 +18,8 @@
         <button type="submit">Petit bac</button>
     </form>
 
-    <form action="http://127.0.0.1/login" method="post">
+    <!-- <form action="http://127.0.0.1/login" method="post">
         <button type="submit">Connexion à Spotify</button>  
-    </form>
+    </form> -->
 </body>
 </html>

@@ -59,6 +59,15 @@ func StartServer() {
 	http.HandleFunc("/deleteaccount", func(w http.ResponseWriter, r *http.Request) {
 		deleteaccountHandler(w, r, &userInfos)
 	})
+	http.HandleFunc("/rooms", func(w http.ResponseWriter, r *http.Request) {
+		roomsHandler(w, r, &userInfos)
+	})
+	http.HandleFunc("/createroom", func(w http.ResponseWriter, r *http.Request) {
+		createroomHandler(w, r, &userInfos)
+	})
+	http.HandleFunc("/checkroomcode", func(w http.ResponseWriter, r *http.Request) {
+		checkroomcodeHandler(w, r, &userInfos)
+	})
 	http.HandleFunc("/chosegames", func(w http.ResponseWriter, r *http.Request) {
 		chosegamesHandler(w, r, &userInfos)
 	})

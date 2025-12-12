@@ -53,7 +53,7 @@ func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 		http.Redirect(w, r, "/register", http.StatusSeeOther)
 	} else {
 		userInfos.AccountError = ""
-		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+		http.Redirect(w, r, "/rooms", http.StatusSeeOther)
 	}
 	userInfos.Password = ""
 	userInfos.EditedPassword = ""
@@ -77,7 +77,7 @@ func dataLoginCheck(w http.ResponseWriter, r *http.Request, userInfos *UserInfos
 	if bcrypt.CompareHashAndPassword([]byte(comparepassword_hash), []byte(userInfos.Password)) == nil {
 		userInfos.AccountError = ""
 
-		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+		http.Redirect(w, r, "/rooms", http.StatusSeeOther)
 	} else {
 		userInfos.AccountError = "Email ou mot de passe incorrect. Veuillez réessayer."
 		http.Redirect(w, r, "/", http.StatusSeeOther)
