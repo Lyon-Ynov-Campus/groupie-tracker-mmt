@@ -75,6 +75,13 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 		UsedLetters = map[rune]bool{}
 		PEC = false
 		SP = nil
+
+		nom := r.FormValue("nom")
+
+		Joueurs = append(Joueurs, Joueur{
+			Nom: nom,
+		})
+
 		http.Redirect(w, r, "/routetest", http.StatusSeeOther) //redirection sur la route /routetest
 		return
 	}
@@ -83,7 +90,7 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 
 	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)
 		select { // opération envoyer ou respective via canaux (internet golangdocs)
-		case <-time.After(20 * time.Second): // mdl  pris de stackoverflow (l. apres and)
+		case <-time.After(120 * time.Second): // mdl  pris de stackoverflow (l. apres and)
 			fmt.Println("Le temps est écoulé = fin de partie")
 			PEC = false
 			SP <- false
@@ -153,7 +160,7 @@ func TourMaxAtteintFin(w http.ResponseWriter, r *http.Request) {
 }
 
 type Joueur struct {
-	// Nom      string
+	Nom      string
 	Testt    string
 	Reponses []Answer
 	Score    int
@@ -188,16 +195,19 @@ func Point(w http.ResponseWriter, r *http.Request) {
 
 	r.ParseForm()
 
+	categories := []string{"artiste", "album", "groupe", "instrument", "feat"}
 	for i := range Joueurs {
-		pt := "score" + strconv.Itoa(i)
-		scoreStr := r.FormValue(pt)
+		total := 0
+		for _, cat := range categories {
+			key := "score" + strconv.Itoa(i) + cat
+			val := r.FormValue(key)
 
-		if scoreStr == "" {
-			continue
+			if val != "" {
+				pts, _ := strconv.Atoi(val)
+				total += pts
+			}
 		}
-
-		score, _ := strconv.Atoi(scoreStr) //rappel _ pr R
-		Joueurs[i].Score += score
+		Joueurs[i].Score += total
 	}
 
 	TourActu++
