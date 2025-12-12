@@ -3,6 +3,7 @@ package musica
 import (
 	"fmt"
 	"html/template"
+	"strconv"
 
 	"math/rand"
 	"net/http"
@@ -39,7 +40,7 @@ func Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas 
 
 }
 
-type Answer struct { // Struct pour stocker les réps du joueur
+type Answer struct { // struct pour stocker les réps du joueur
 	Artiste           string
 	Album             string
 	GrpMusique        string
@@ -47,7 +48,7 @@ type Answer struct { // Struct pour stocker les réps du joueur
 	Feat              string
 }
 
-func Category(w http.ResponseWriter, r *http.Request) { // Handler Category
+func Category(w http.ResponseWriter, r *http.Request) {
 	letterRune := GetRandomLetter() //appel func tirage de lettre
 	Letter := string(letterRune)    // pr conversion rune->string
 
@@ -63,13 +64,17 @@ func Category(w http.ResponseWriter, r *http.Request) { // Handler Category
 	}
 }
 
-var PEC bool = false // Partie En Cours
-var SP chan bool     // Stop Partie
+var PEC bool = false //partieencours
+var SP chan bool     //stoppartie
 
 func TourDebut(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost { // mettre L car envoie post mais html c pas copier coller de stackoverflow internet l.16
 
-		TourActu = 0                                           //sinon err la var ne revient pas a 0
+		TourActu = 0         //sinon err la var ne revient pas a 0
+		Joueurs = []Joueur{} // renitialise tout var car sinon pas pareil que autre tour mettre resulatat dnas nv dnas manche avant
+		UsedLetters = map[rune]bool{}
+		PEC = false
+		SP = nil
 		http.Redirect(w, r, "/routetest", http.StatusSeeOther) //redirection sur la route /routetest
 		return
 	}
@@ -95,18 +100,26 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 
 func TourEnd(w http.ResponseWriter, r *http.Request) {
 
-	rep := Answer{ //pr rep dnas e scoreboard
+	r.ParseForm()
+
+	iStr := r.FormValue("joueur")
+	i, _ := strconv.Atoi(iStr)
+
+	rep := Answer{
 		Artiste:           r.FormValue("artiste"),
 		Album:             r.FormValue("album"),
 		GrpMusique:        r.FormValue("groupe"),
 		InstrumentMusique: r.FormValue("instrument"),
 		Feat:              r.FormValue("feat"),
 	}
-	var player Joueur
-	player.Reponses = append(player.Reponses, rep) //ajout des rep des J
-	Joueurs = append(Joueurs, player)
 
-	if !PEC { // si le temps écoulé = refus de la validation
+	for len(Joueurs) <= i {
+		Joueurs = append(Joueurs, Joueur{})
+	}
+
+	Joueurs[i].Reponses = append(Joueurs[i].Reponses, rep)
+
+	if !PEC {
 		http.Redirect(w, r, "/fin", http.StatusSeeOther)
 		return
 	}
@@ -114,9 +127,7 @@ func TourEnd(w http.ResponseWriter, r *http.Request) {
 	SP <- true
 	PEC = false
 
-	tmpl := template.Must(template.ParseFiles("tmpl/configfin.html")) //page fin de manche
-	tmpl.Execute(w, nil)                                              // renvoi de données ?
-
+	http.Redirect(w, r, "/point", http.StatusSeeOther)
 }
 
 var TourActu int = 0 //manche actuelle
@@ -145,7 +156,7 @@ type Joueur struct {
 	// Nom      string
 	Testt    string
 	Reponses []Answer
-	// Score    int
+	Score    int
 }
 
 var Joueurs []Joueur
@@ -158,11 +169,43 @@ func Scoreboard(w http.ResponseWriter, r *http.Request) {
 
 }
 
-/*func Apoint(w http.ResponseWriter, r *http.Request) {
-	tmpl, err := template.ParseFiles("tmpl/point.html")
-	if err != nil {
-		log.Fatal(err)
+func Point(w http.ResponseWriter, r *http.Request) {
+
+	if r.Method == http.MethodGet {
+
+		point := struct {
+			Tour    int
+			Joueurs []Joueur
+		}{
+			Tour:    TourActu,
+			Joueurs: Joueurs,
+		}
+
+		tmpl := template.Must(template.ParseFiles("tmpl/point.html"))
+		tmpl.Execute(w, point)
+		return
 	}
-	tmpl.Execute(w, nil)
-	http.Redirect(w, r, "/startparty", http.StatusSeeOther)
-}*/
+
+	r.ParseForm()
+
+	for i := range Joueurs {
+		pt := "score" + strconv.Itoa(i)
+		scoreStr := r.FormValue(pt)
+
+		if scoreStr == "" {
+			continue
+		}
+
+		score, _ := strconv.Atoi(scoreStr) //rappel _ pr R
+		Joueurs[i].Score += score
+	}
+
+	TourActu++
+
+	if TourActu >= MaxTour {
+		http.Redirect(w, r, "/scoreboard", http.StatusSeeOther)
+		return
+	}
+
+	http.Redirect(w, r, "/routetest", http.StatusSeeOther)
+}

@@ -1,18 +1,59 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Validation</title>
+    <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
-    
-    <div class="score-buttons">
-                    <button class="score-0">0</button>
-                    <button class="score-1">1</button>
-                    <button class="score-2">2</button>
-                </div>
+
+<h1>Validation du tour</h1>
+
+<form method="POST" action="/point">
+    {{range $i, $j := .Joueurs}}
+        <div class="joueur">
+            {{ $rep := index $j.Reponses $.Tour }}
+
+            <div>
+                <p>Artiste : {{ $rep.Artiste }}</p><br>
+                <label><input type="radio" name="score{{$i}}_artiste" value="0"> 0</label>
+                <label><input type="radio" name="score{{$i}}_artiste" value="1"> 1</label>
+                <label><input type="radio" name="score{{$i}}_artiste" value="2"> 2</label>
             </div>
-            <a class="btn" href="/startparty">Rejouer une partie</a>
+
+            <div>
+                <p>Album : {{ $rep.Album }}</p><br>
+                <label><input type="radio" name="score{{$i}}_album" value="0"> 0</label>
+                <label><input type="radio" name="score{{$i}}_album" value="1"> 1</label>
+                <label><input type="radio" name="score{{$i}}_album" value="2"> 2</label>
+            </div>
+
+            <div>
+                <p>Groupe : {{ $rep.GrpMusique }}</p><br>
+                <label><input type="radio" name="score{{$i}}_groupe" value="0"> 0</label>
+                <label><input type="radio" name="score{{$i}}_groupe" value="1"> 1</label>
+                <label><input type="radio" name="score{{$i}}_groupe" value="2"> 2</label>
+            </div>
+
+            <div>
+                <p>Instrument : {{ $rep.InstrumentMusique }}</p><br>
+                <label><input type="radio" name="score{{$i}}_instrument" value="0"> 0</label>
+                <label><input type="radio" name="score{{$i}}_instrument" value="1"> 1</label>
+                <label><input type="radio" name="score{{$i}}_instrument" value="2"> 2</label>
+            </div>
+
+            <div>
+                <p>Feat : {{ $rep.Feat }}</p><br>
+                <label><input type="radio" name="score{{$i}}_feat" value="0"> 0</label>
+                <label><input type="radio" name="score{{$i}}_feat" value="1"> 1</label>
+                <label><input type="radio" name="score{{$i}}_feat" value="2"> 2</label>
+            </div>
+        </div>
+    {{end}}
+
+    <button type="submit">Valider les points</button>
+</form>
+
 </body>
-</html>   -->
+</html>

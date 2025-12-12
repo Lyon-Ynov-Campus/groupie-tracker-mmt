@@ -16,7 +16,7 @@ func StartServer() {
 	http.HandleFunc("/veriftour", VerifTour)
 	http.HandleFunc("/fin", TourMaxAtteintFin)
 	http.HandleFunc("/scoreboard", Scoreboard)
-	//http.HandleFunc("/point", Apoint)
+	http.HandleFunc("/point", Point)
 
 	fmt.Println("Server lancé sur http://localhost:8080")
 

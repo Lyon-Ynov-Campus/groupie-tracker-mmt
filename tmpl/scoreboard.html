@@ -8,20 +8,22 @@
 </head>
 <body>
      <h1>Scoreboard</h1>
+    <div class="scoreboard"> 
      {{range .}}
-     <div class="joueur">
+  
          {{range .Reponses}}
+         <div class="tour">
         <p>Artiste : {{.Artiste}}</p><br>
         <p>Album : {{.Album}}</p><br>
         <p>Groupe : {{.GrpMusique}}</p><br>
         <p>Instrument : {{.InstrumentMusique}}</p><br>
             <p>Feat : {{.Feat}}</p><br>
-            
+        </div>
          {{end}}
-     </div>
-    {{end}}
         
-        <a class="btn" href="/startparty">Rejouer une partie</a>
+    {{end}}
+    </div> 
+        <a class="btn" href="/startparty">Rejouer une manche</a>
 
 </body>
 </html>
