@@ -68,7 +68,7 @@ func FinM(w http.ResponseWriter, r *http.Request) {
 
 func Scoreboard2(w http.ResponseWriter, r *http.Request) {
 
-	tmpl, err := template.ParseFiles("page/scoreboard.html")
+	tmpl, err := template.ParseFiles("page/scoreboard2.html")
 	if err != nil {
 		http.Error(w, "erreur chargement ", http.StatusInternalServerError)
 		return
