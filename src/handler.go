@@ -32,7 +32,27 @@ func GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée
 	return letter
 }
 
+var Fintour bool = false
+var Finpartie bool = false
+
 func Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas bug entre 2 appelle de func getrandomletter
+	PEC = true
+	SP = make(chan bool) //canal pr heure (stackoverflow)
+
+	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)
+		select { // opération envoyer ou respective via canaux (internet golangdocs)
+		case <-time.After(20 * time.Second): // mdl  pris de stackoverflow (l. apres and)
+			fmt.Println("Le temps est écoulé = fin de partie")
+			PEC = false
+			Fintour = true
+			Finpartie = true
+		case <-SP: //fleche pr goroutine car method
+			fmt.Println("Qlq a été + vite")
+			PEC = false
+			Fintour = true
+			Finpartie = true
+		}
+	}()
 	letterRune = GetRandomLetter()
 
 	tmpl := template.Must(template.ParseFiles("tmpl/struct.html")) //pr qu'il soit lu et executé
@@ -49,6 +69,12 @@ type Answer struct { // struct pour stocker les réps du joueur
 }
 
 func Category(w http.ResponseWriter, r *http.Request) {
+	if Fintour {
+		Fintour = false
+		http.Redirect(w, r, "/point", http.StatusSeeOther)
+		return
+	}
+
 	letterRune := GetRandomLetter() //appel func tirage de lettre
 	Letter := string(letterRune)    // pr conversion rune->string
 
@@ -85,20 +111,6 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/routetest", http.StatusSeeOther) //redirection sur la route /routetest
 		return
 	}
-	PEC = true
-	SP = make(chan bool) //canal pr heure (stackoverflow)
-
-	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)
-		select { // opération envoyer ou respective via canaux (internet golangdocs)
-		case <-time.After(120 * time.Second): // mdl  pris de stackoverflow (l. apres and)
-			fmt.Println("Le temps est écoulé = fin de partie")
-			PEC = false
-			SP <- false
-		case <-SP:
-			fmt.Println("Qlq a été + vite")
-			PEC = false
-		}
-	}()
 
 	// affiche page HTML "startparty.html"
 	tmpl := template.Must(template.ParseFiles("tmpl/startparty.html"))
@@ -127,14 +139,17 @@ func TourEnd(w http.ResponseWriter, r *http.Request) {
 	Joueurs[i].Reponses = append(Joueurs[i].Reponses, rep)
 
 	if !PEC {
+		Fintour = true
+
 		http.Redirect(w, r, "/fin", http.StatusSeeOther)
 		return
 	}
 
 	SP <- true
 	PEC = false
+	Fintour = true
 
-	http.Redirect(w, r, "/point", http.StatusSeeOther)
+	http.Redirect(w, r, "/fin", http.StatusSeeOther)
 }
 
 var TourActu int = 0 //manche actuelle
@@ -148,7 +163,7 @@ func VerifTour(w http.ResponseWriter, r *http.Request) {
 	TourActu++
 
 	if TourMaxAtteint() {
-		http.Redirect(w, r, "/fin", http.StatusSeeOther)
+		http.Redirect(w, r, "/scoreboard", http.StatusSeeOther)
 		return
 	}
 	http.Redirect(w, r, "/routetest", http.StatusSeeOther)
@@ -210,12 +225,16 @@ func Point(w http.ResponseWriter, r *http.Request) {
 		Joueurs[i].Score += total
 	}
 
-	TourActu++
-
+	/*if Finpartie {
+		Finpartie = false
+		http.Redirect(w, r, "/fin", http.StatusSeeOther)
+		return
+	}
 	if TourActu >= MaxTour {
 		http.Redirect(w, r, "/scoreboard", http.StatusSeeOther)
 		return
-	}
+	}*/
 
-	http.Redirect(w, r, "/routetest", http.StatusSeeOther)
+	//TourActu++
+	http.Redirect(w, r, "/veriftour", http.StatusSeeOther)
 }
