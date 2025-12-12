@@ -156,7 +156,7 @@ func dataDeleteAccount(w http.ResponseWriter, r *http.Request, userInfos *UserIn
 		userInfos.AccountError = "Compte supprimé avec succès."
 	} else {
 		userInfos.AccountError = "Mot de passe incorrect. Impossible de supprimer le compte. Veuillez réessayer."
-		http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+		http.Redirect(w, r, "/editaccount", http.StatusSeeOther)
 	}
 	comparepassword_hash = ""
 	userInfos.DeleteAccountPassword = ""
