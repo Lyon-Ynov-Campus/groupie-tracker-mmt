@@ -13,12 +13,12 @@
         <div class="tour">
             <h2> Joueur : {{.Nom}}</h2><br>
 
-            {{range .Reponses}}
-                <p>Artiste : {{.Artiste}}</p><br>
-                <p>Album : {{.Album}}</p><br>
-                <p>Groupe : {{.GrpMusique}}</p><br>
-                <p>Instrument : {{.InstrumentMusique}}</p><br>
-                <p>Feat : {{.Feat}}</p><br>
+            {{range .Reponses}} <br>
+                <p>Artiste : {{.Artiste}}</p>
+                <p>Album : {{.Album}}</p>
+                <p>Groupe : {{.GrpMusique}}</p>
+                <p>Instrument : {{.InstrumentMusique}}</p>
+                <p>Feat : {{.Feat}}</p>
             {{end}}
             <h3>Score total :{{.Score}}</h3>
         </div>

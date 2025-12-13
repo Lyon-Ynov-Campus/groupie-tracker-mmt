@@ -9,9 +9,8 @@ import (
 func StartServer() {
 
 	http.HandleFunc("/", TourDebut)
-	http.HandleFunc("/startparty", TourDebut) //ete en com a voir si prblm
 	http.HandleFunc("/configfin", TourEnd)
-	http.HandleFunc("/routetest", Test) //redirect de la route a "/"
+	http.HandleFunc("/routetest", Test) //redirect de la route a "/" aide gabriel
 	http.HandleFunc("/struct", Category)
 	http.HandleFunc("/veriftour", VerifTour)
 	http.HandleFunc("/fin", TourMaxAtteintFin)
@@ -24,5 +23,5 @@ func StartServer() {
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 	log.Fatal(http.ListenAndServe(":8080", nil))
-	// http.HandleFunc("/", LetterPrint)
+
 }

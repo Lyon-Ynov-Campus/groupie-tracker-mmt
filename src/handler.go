@@ -12,7 +12,7 @@ import (
 
 // fonction pr lettre au hasard
 var UsedLetters = map[rune]bool{}                         // variable qui mémorise les lettres déjà utilisées (Les maps en golang internet)
-var rng = rand.New(rand.NewSource(time.Now().UnixNano())) // Générateur du hasard basé sur heure pr - de répetion (ligne de DelftStack)
+var rng = rand.New(rand.NewSource(time.Now().UnixNano())) // générateur du hasard basé sur heure pr - de répetion (ligne de DelftStack  a revoir )
 var alphabet = []rune("ABCDEFGHIJKLMNOPQRSTUVWXYZ")       //alphabet en rune pr faciliter conversion de string vers rune, len = 26
 var letterRune rune
 
@@ -41,13 +41,13 @@ func Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas 
 
 	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)
 		select { // opération envoyer ou respective via canaux (internet golangdocs)
-		case <-time.After(20 * time.Second): // mdl  pris de stackoverflow (l. apres and)
+		case <-time.After(10 * time.Second): // mdl  pris de stackoverflow (l. apres and)
 			fmt.Println("Le temps est écoulé = fin de partie")
 			PEC = false
 			Fintour = true
 			Finpartie = true
-		case <-SP: //fleche pr goroutine car method
-			fmt.Println("Qlq a été + vite")
+		case <-SP: //fleche pr goroutine car method et pas autre
+			fmt.Println("Quelqu'un a été + vite")
 			PEC = false
 			Fintour = true
 			Finpartie = true
@@ -100,7 +100,6 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 		Joueurs = []Joueur{} // renitialise tout var car sinon pas pareil que autre tour mettre resulatat dnas nv dnas manche avant
 		UsedLetters = map[rune]bool{}
 		PEC = false
-		SP = nil
 
 		nom := r.FormValue("nom")
 
@@ -112,7 +111,7 @@ func TourDebut(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// affiche page HTML "startparty.html"
+	// affiche page HTML "startparty.html" pr repère
 	tmpl := template.Must(template.ParseFiles("tmpl/startparty.html"))
 	tmpl.Execute(w, nil)
 }
@@ -182,7 +181,6 @@ type Joueur struct {
 }
 
 var Joueurs []Joueur
-var joueur Joueur
 
 func Scoreboard(w http.ResponseWriter, r *http.Request) {
 
@@ -224,17 +222,5 @@ func Point(w http.ResponseWriter, r *http.Request) {
 		}
 		Joueurs[i].Score += total
 	}
-
-	/*if Finpartie {
-		Finpartie = false
-		http.Redirect(w, r, "/fin", http.StatusSeeOther)
-		return
-	}
-	if TourActu >= MaxTour {
-		http.Redirect(w, r, "/scoreboard", http.StatusSeeOther)
-		return
-	}*/
-
-	//TourActu++
 	http.Redirect(w, r, "/veriftour", http.StatusSeeOther)
 }

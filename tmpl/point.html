@@ -11,7 +11,9 @@
 <h1>Validation du tour</h1>
 
 <form method="POST" action="/point">
-    {{range $i, $j := .Joueurs}}
+    {{range $i, $j := .Joueurs}} 
+<!-- indexpr prendre rep du bon tour et bon J et $=pr varaible global tmpl en html  -->
+
         <div class="joueur">
             {{ $rep := index $j.Reponses $.Tour }}
 
@@ -52,7 +54,7 @@
         </div>
     {{end}}
 
-    <button type="submit">continuer la manche ou afficher le scoreboard</button>
+    <button type="submit">Continuer la manche ou afficher le scoreboard</button>
 </form>
 
 </body>
