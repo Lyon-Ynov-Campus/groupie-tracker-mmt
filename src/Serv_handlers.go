@@ -109,13 +109,36 @@ func roomsHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) 
 }
 
 func createroomHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-
+	dataCreateRoom(w, r, userInfos)
+	if userInfos.AccountError == "Une erreur s'est produite lors de la création de la salle, veuillez réessayer" {
+		http.Redirect(w, r, "/rooms", http.StatusSeeOther)
+		return
+	}
+	userInfos.Status = "Host"
 	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
 }
 
 func checkroomcodeHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-
+	userInfos.CheckRoomCode = r.FormValue("checkroomcode")
+	dataCheckCodeRoom(w, r, userInfos)
+	if userInfos.AccountError == "Aucune salle avec ce code n'a été trouvée. Veuillez réessayer." {
+		http.Redirect(w, r, "/rooms", http.StatusSeeOther)
+		return
+	}
+	userInfos.Status = "Guest"
 	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+}
+
+func leaveroomHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.CheckRoomCode = ""
+	userInfos.RoomCode = ""
+	userInfos.AccountError = "Salle quittée avec succès."
+	http.Redirect(w, r, "/rooms", http.StatusSeeOther)
+}
+
+func deleteroomHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	dataDeleteRoom(w, r, userInfos)
+	http.Redirect(w, r, "/rooms", http.StatusSeeOther)
 }
 
 func chosegamesHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {

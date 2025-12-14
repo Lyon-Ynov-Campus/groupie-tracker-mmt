@@ -19,10 +19,12 @@ type UserInfos struct {
 	ConfPassword          string
 	ConfEditedPassword    string
 	DeleteAccountPassword string
-	Status                int
 	Wins                  int
 	GamesPlayed           int
 	AccountError          string
+	RoomCode              string
+	CheckRoomCode         string
+	Status                string
 }
 
 var userInfos UserInfos
@@ -67,6 +69,12 @@ func StartServer() {
 	})
 	http.HandleFunc("/checkroomcode", func(w http.ResponseWriter, r *http.Request) {
 		checkroomcodeHandler(w, r, &userInfos)
+	})
+	http.HandleFunc("/leaveroom", func(w http.ResponseWriter, r *http.Request) {
+		leaveroomHandler(w, r, &userInfos)
+	})
+	http.HandleFunc("/deleteroom", func(w http.ResponseWriter, r *http.Request) {
+		deleteroomHandler(w, r, &userInfos)
 	})
 	http.HandleFunc("/chosegames", func(w http.ResponseWriter, r *http.Request) {
 		chosegamesHandler(w, r, &userInfos)
