@@ -6,18 +6,21 @@
     <title>scoreboard</title>
 </head>
 <body>
-    <h1>scoreboard des 4 manches</h1>
-<ul>
+    <h1>Scoreboard des 4 tours</h1>
     {{range .}}
-        <li>{{.Nom}}</li>
+    <h2>Joueur : {{.Nom}}</h2>
+
+<ul>
+    {{range .Tours}}
+        <li>{{.Reponse}} : {{.Points}} points</li>
     {{end}}
 </ul>
+{{end}}
 
-
-<h1>la manche est atteint</h1>
+<h1>la manche est terminée</h1>
     <p>tu as joué 4 tours</p>
-    <form action="/" method="GET">
-    <button type="submit">Revenir à la salle de jeu</button> 
+    <form action="/reset" method="GET">
+    <button type="submit">relancer une manche </button> 
     </form>
 </body>
 </html>
