@@ -47,6 +47,10 @@ func logoutHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos)
 		userInfos.EditedEmail,
 		userInfos.AccountError =
 		"", "", "", "", "Déconnecté avec succès."
+	http.SetCookie(w, &http.Cookie{
+		Name:  "DBid",
+		Value: userInfos.DBid,
+	})
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
@@ -81,6 +85,10 @@ func editpasswordHandler(w http.ResponseWriter, r *http.Request, userInfos *User
 			userInfos.Email,
 			userInfos.EditedEmail =
 			"", "", "", ""
+		http.SetCookie(w, &http.Cookie{
+			Name:  "DBid",
+			Value: userInfos.DBid,
+		})
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
 
@@ -95,6 +103,10 @@ func deleteaccountHandler(w http.ResponseWriter, r *http.Request, userInfos *Use
 			userInfos.Email,
 			userInfos.EditedEmail =
 			"", "", "", ""
+		http.SetCookie(w, &http.Cookie{
+			Name:  "DBid",
+			Value: userInfos.DBid,
+		})
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
 }
@@ -115,6 +127,10 @@ func createroomHandler(w http.ResponseWriter, r *http.Request, userInfos *UserIn
 		return
 	}
 	userInfos.Status = "Host"
+	http.SetCookie(w, &http.Cookie{
+		Name:  "RoomCode",
+		Value: userInfos.RoomCode,
+	})
 	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
 }
 
@@ -126,6 +142,10 @@ func checkroomcodeHandler(w http.ResponseWriter, r *http.Request, userInfos *Use
 		return
 	}
 	userInfos.Status = "Guest"
+	http.SetCookie(w, &http.Cookie{
+		Name:  "RoomCode",
+		Value: userInfos.RoomCode,
+	})
 	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
 }
 
@@ -133,11 +153,19 @@ func leaveroomHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 	userInfos.CheckRoomCode = ""
 	userInfos.RoomCode = ""
 	userInfos.AccountError = "Salle quittée avec succès."
+	http.SetCookie(w, &http.Cookie{
+		Name:  "RoomCode",
+		Value: userInfos.RoomCode,
+	})
 	http.Redirect(w, r, "/rooms", http.StatusSeeOther)
 }
 
 func deleteroomHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	dataDeleteRoom(w, r, userInfos)
+	http.SetCookie(w, &http.Cookie{
+		Name:  "RoomCode",
+		Value: userInfos.RoomCode,
+	})
 	http.Redirect(w, r, "/rooms", http.StatusSeeOther)
 }
 

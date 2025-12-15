@@ -25,6 +25,7 @@ type UserInfos struct {
 	RoomCode              string
 	CheckRoomCode         string
 	Status                string
+	DBid                  string
 }
 
 var userInfos UserInfos

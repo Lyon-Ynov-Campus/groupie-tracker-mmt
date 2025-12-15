@@ -2,9 +2,11 @@ package musica
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
 	"math/rand"
 	"net/http"
+	"regexp"
 	"strconv"
 	"time"
 
@@ -12,7 +14,36 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+func checkPasswordCharacters(UserInfos) {
+	var allowedCharacters = regexp.MustCompile(`^[\x21-\x7E]+$`)
+	var CPC_hasUpper = regexp.MustCompile(`[A-Z]`)
+	var CPC_hasLower = regexp.MustCompile(`[a-z]`)
+	var CPC_hasDigit = regexp.MustCompile(`[0-9]`)
+	var hasSpecial = regexp.MustCompile(`[!"#$%&'()*+,\-./:;<=>?@[\\\]^_{|}~]`)
+
+	if !allowedCharacters.MatchString(userInfos.Password) || !CPC_hasUpper.MatchString(userInfos.Password) || !CPC_hasLower.MatchString(userInfos.Password) || !CPC_hasDigit.MatchString(userInfos.Password) || !hasSpecial.MatchString(userInfos.Password) {
+		userInfos.AccountError = "La composition du mot de passe de respecte pas les critères attendus. Veuillez réessayer."
+		fmt.Println()
+	}
+}
+
 func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	userInfos.AccountError = ""
+	checkPasswordCharacters(*userInfos)
+	if userInfos.AccountError == "La composition du mot de passe de respecte pas les critères attendus. Veuillez réessayer." {
+		userInfos.Password = ""
+		userInfos.ConfPassword = ""
+		http.Redirect(w, r, "/register", http.StatusSeeOther)
+		return
+	}
+
+	if len(userInfos.Password) < 12 {
+		userInfos.AccountError = "La taille du mot de passe doit être d'au moins 12 caracères. Veuillez réessayer."
+		userInfos.Password = ""
+		userInfos.ConfPassword = ""
+		http.Redirect(w, r, "/register", http.StatusSeeOther)
+		return
+	}
 
 	if userInfos.Password != userInfos.ConfPassword {
 		userInfos.AccountError = "Les mots de passe ne correspondent pas. Veuillez réessayer."
@@ -57,6 +88,12 @@ func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 		http.Redirect(w, r, "/register", http.StatusSeeOther)
 	} else {
 		userInfos.AccountError = ""
+		db.QueryRow("SELECT id FROM users WHERE email=?", userInfos.Email).Scan(&userInfos.DBid)
+		http.SetCookie(w, &http.Cookie{
+			Name:  "DBid",
+			Value: userInfos.DBid,
+		})
+		userInfos.DBid = ""
 		http.Redirect(w, r, "/rooms", http.StatusSeeOther)
 	}
 	userInfos.Password = ""
@@ -80,7 +117,12 @@ func dataLoginCheck(w http.ResponseWriter, r *http.Request, userInfos *UserInfos
 
 	if bcrypt.CompareHashAndPassword([]byte(comparepassword_hash), []byte(userInfos.Password)) == nil {
 		userInfos.AccountError = ""
-
+		db.QueryRow("SELECT id FROM users WHERE email=?", userInfos.Email).Scan(&userInfos.DBid)
+		http.SetCookie(w, &http.Cookie{
+			Name:  "DBid",
+			Value: userInfos.DBid,
+		})
+		userInfos.DBid = ""
 		http.Redirect(w, r, "/rooms", http.StatusSeeOther)
 	} else {
 		userInfos.AccountError = "Email ou mot de passe incorrect. Veuillez réessayer."
@@ -221,7 +263,6 @@ func dataDeleteRoom(w http.ResponseWriter, r *http.Request, userInfos *UserInfos
 	}
 
 	userInfos.AccountError = "Salle supprimée avec succès."
-	userInfos.RoomCode = ""
 }
 
 func dataCheckCodeRoom(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
