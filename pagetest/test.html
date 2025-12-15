@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>WebSocket Test</h1>
+  <input id="msg" placeholder="Message à envoyer" />
+  <button onclick="sendMessage()">Envoyer</button>
+  <ul id="log"></ul>
+
+  <script>
+    const socket = new WebSocket("ws://localhost:8000/ws"); //mettre dnas la C de pw (ouvre connexion entre navigteur et server go)
+
+    socket.onopen = () => { //quand connexion le ws s'ouvre 
+      log("Connecté au WebSocket");
+    };
+
+    socket.onmessage = (event) => { //quand le s recoit mess cette func se declenche 
+      log("Message reçu : " + event.data);
+    };
+
+    socket.onerror = (error) => { //si erreru arrive avec ws cette func est app
+      log("Erreur WebSocket : " + error.message);
+    };
+
+    function sendMessage() { //func appeler quand on clique sur envoyer (recupere le message pr envoter au ws)
+      const msg = document.getElementById("msg").value;
+      socket.send(msg);
+      log("Message envoyé : " + msg);
+    }
+
+    function log(message) { //sert jsute a afifcher un elssage dnas la page
+      const li = document.createElement("li");
+      li.textContent = message;
+      document.getElementById("log").appendChild(li);
+    }
+  </script>
+
+</body>
+</html>
