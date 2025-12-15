@@ -39,7 +39,7 @@ func Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas 
 	PEC = true
 	SP = make(chan bool) //canal pr heure (stackoverflow)
 
-	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)
+	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)+IA
 		select { // opération envoyer ou respective via canaux (internet golangdocs)
 		case <-time.After(10 * time.Second): // mdl  pris de stackoverflow (l. apres and)
 			fmt.Println("Le temps est écoulé = fin de partie")
