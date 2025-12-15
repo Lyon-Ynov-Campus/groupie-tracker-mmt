@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../static/styles.css">
-    <title>Document</title>
+    <title>Musica | Compte</title>
 </head>
 <body>
+    {{ template "header" . }}
     <li><form action="/editusername" method="post">
                 <label for="editedusername">Nouveau nom d'utilisateur :</label>
                 <input type="text" id="editedusername" name="editedusername" required>

@@ -10,11 +10,11 @@
     {{ template "header" . }}
     <h1>Choisissez un jeu   </h1>
     <p>Code de la salle : {{.RoomCode}}</p>
-    <form action="/login" method="post">
+    <form action="/bt" method="post">
         <button type="submit">Blind test</button>
     </form>
 
-    <form action="/pb_startparty" method="post">
+    <form action="/pb" method="post">
         <button type="submit">Petit bac</button>
     </form>
 

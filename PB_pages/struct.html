@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Petit Bac</title>
+    <title>Musica | Petit Bac</title>
     <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
+    {{ template "header" . }}
     <h1>Lettre tirée : {{.}}</h1>
     <form method="POST" action="/pb_configfin">
         <input type="hidden" name="lettre" value="{{.}}"> 
+ 
 
-            <!-- recopie de petit bac.net pour interieur de input voir mozilla developer place holder -->
+            <!-- recopie de petit bac.net pour interieur de input voir mozilla developer "place holder" -->
 
         <label>Artiste :</label>
         <input type="text" name="artiste" placeholder="{{.}}..."><br>
@@ -32,4 +34,3 @@
     </form>
 </body>
 </html>
-

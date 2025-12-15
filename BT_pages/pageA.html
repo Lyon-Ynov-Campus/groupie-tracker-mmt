@@ -3,10 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Musica | BlindTest</title>
 </head>
 <body>
-    <h1>Bienvenu sur le Blindtest</h1>
-    <button type="button">commencer a jouer</button>
+    {{ template "header" . }}
+    <h1>Bienvenue sur le BlindTest</h1>
+
+    <form action="/bt_redirectgame" method="post">
+        <label>Nom :</label>
+        <input type="text" name="joueur"><br>
+        <input type="submit" value="Commencer la partie">
+    </form>
 </body>
 </html>

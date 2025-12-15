@@ -3,16 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>debut de partie </title>
+    <title>Musica | Petit Bac</title>
     <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
+    {{ template "header" . }}
     <h1>La partie va commence</h1>
-    <p>Tu as 20 sec pour répondre</p>
-    <p>Quand tu es prêt clique sur le bouton :</p>
+    <p>Tu as 120 secondes pour répondre</p>
+    <p>Quand tu es prêt donne ton nom et clique sur le bouton :</p>
 
-    <form method="POST" action="/pb_struct">
-        <button type="submit">Commencer la partie </button>
+    <form method="POST" action="/pb_redirectgame">
+
+
+
+        <label>Nom :</label>
+         <input type="text" name="nom"><br>
+        <input type="submit" value="Commencer la partie">
     </form>
 </body>
-</html>
+</html> 

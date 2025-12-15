@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | BlindTest</title>
+</head>
+<body>
+    {{ template "header" . }}
+    <h1>Scoreboard des 4 tours</h1>
+    {{range .}}
+    <h2>Joueur : {{.Nom}}</h2>
+
+<ul>
+    {{range .Tours}}
+        <li>{{.Reponse}} : {{.Points}} points</li>
+    {{end}}
+</ul>
+{{end}}
+
+<h1>la manche est terminée</h1>
+    <p>tu as joué 4 tours</p>
+    <form action="/bt_reset" method="GET">
+        <button type="submit">relancer une manche </button> 
+    </form>
+    <form action="/chosegames" method="post">
+        <button type="submit">Changer de jeux</button> 
+    </form>
+</body>
+</html>
+<!-- rediriger vers route de salle de jeu et pas mettre "/" mais celle de salle de jeu -->

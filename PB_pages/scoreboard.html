@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Musica | Petit Bac</title>
     <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
+    {{ template "header" . }}
      <h1>Scoreboard</h1>
-     <a class="btn" href="/pb_startparty">Rejouer une partie</a>
-    {{range .}} <br>
-    <div class="joueur">
-        {{ .Reponses }} 
-        <!--<h2>{{.Nom}}</h2>
-        
-        <div class="score">Score total : {{.Score}}</div>-->
-        
-        <h3>Réponses :</h3>
-        <!-- {{range .Reponses}}
-        <p>Artiste : {{.Artiste}}</p><br>
-        <p>Album : {{.Album}}</p><br>
-        <p>Groupe : {{.GrpMusique}}</p><br>
-        <p>Instrument : {{.InstrumentMusique}}</p><br>
-            <p>Feat : {{.Feat}}</p><br>
-            
-            
-            {{end}} -->
-            
+    <div class="scoreboard"> 
+        {{range .}}
+        <div class="tour">
+            <h2> Joueur : {{.Nom}}</h2><br>
+
+            {{range .Reponses}} <br>
+                <p>Artiste : {{.Artiste}}</p>
+                <p>Album : {{.Album}}</p>
+                <p>Groupe : {{.GrpMusique}}</p>
+                <p>Instrument : {{.InstrumentMusique}}</p>
+                <p>Feat : {{.Feat}}</p>
+            {{end}}
+            <h3>Score total :{{.Score}}</h3>
         </div>
     {{end}}
-        
-
+</div> 
+    <form action="/pb_routetest" method="get">
+        <button type="submit">Rejouer</button> 
+    </form>
+    <form action="/chosegames" method="post">
+        <button type="submit">Changer de jeux</button> 
+    </form>
 </body>
-</html>
+</html> 
