@@ -2,6 +2,7 @@ package musica
 
 import (
 	"html/template"
+	"log"
 	"net/http"
 	"time"
 )
@@ -61,12 +62,31 @@ func Getmusic(w http.ResponseWriter, r *http.Request) {
 
 	Timerep = time.Now() //recopie du petitbac si jamais voir si probl comme gene de L
 
+	track, trackErr := fetchRandomPopularTrack(r.Context())
+	if trackErr != nil {
+		log.Printf("failed to fetch Deezer track: %v", trackErr)
+	}
+
 	tmpl, err := template.ParseFiles("BT_pages/music.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		http.Error(w, "erreur chargement", http.StatusInternalServerError)
 		return
 	}
-	tmpl.Execute(w, nil)
+
+	data := struct {
+		Track BlindTestTrack
+		Error string
+	}{
+		Track: track,
+	}
+
+	if trackErr != nil {
+		data.Error = "Impossible de charger une musique pour ce tour. Recharge pour réessayer."
+	}
+
+	if err := tmpl.Execute(w, data); err != nil {
+		log.Printf("failed to render blindtest template: %v", err)
+	}
 
 }
 
