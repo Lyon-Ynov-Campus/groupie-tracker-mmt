@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Petit Bac</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    {{ template "header" . }}
+     <h1>Fin de la partie. Tu as manqué de temps ou un joueur a été plus vite </h1>
+
+    <p> reprends la manche si tu veux</p>
+
+   
+    
+<form action="/pb_redirectpoint" method="post">
+    <button class="btn">valider les points</button>
+</form>
+</body>
+</html>

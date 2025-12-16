@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Petit Bac</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    {{ template "header" . }}
+     <h1>Scoreboard</h1>
+    <div class="scoreboard"> 
+        {{range .}}
+        <div class="tour">
+            <h2> Joueur : {{.Nom}}</h2><br>
+
+            {{range .Reponses}} <br>
+                <p>Artiste : {{.Artiste}}</p>
+                <p>Album : {{.Album}}</p>
+                <p>Groupe : {{.GrpMusique}}</p>
+                <p>Instrument : {{.InstrumentMusique}}</p>
+                <p>Feat : {{.Feat}}</p>
+            {{end}}
+            <h3>Score total :{{.Score}}</h3>
+        </div>
+    {{end}}
+</div> 
+    <form action="/pb_routetest" method="get">
+        <button type="submit">Rejouer</button> 
+    </form>
+    <form action="/chosegames" method="post">
+        <button type="submit">Changer de jeux</button> 
+    </form>
+</body>
+</html> 

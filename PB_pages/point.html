@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Petit Bac</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    {{ template "header" . }}
+
+<h1>Validation du tour</h1>
+
+<form method="POST" action="/pb_point">
+    {{range $i, $j := .Joueurs}} 
+<!-- indexpr prendre rep du bon tour et bon J et $=pr varaible global tmpl en html  -->
+
+        <div class="joueur">
+            {{ $rep := index $j.Reponses $.Tour }}
+
+            <div>
+                <p>Artiste : {{ $rep.Artiste }}</p><br>
+                <label><input type="radio" name="score{{$i}}artiste" value="0" required checked> 0</label>
+                <label><input type="radio" name="score{{$i}}artiste" value="1" required> 1</label>
+                <label><input type="radio" name="score{{$i}}artiste" value="2" required> 2</label>
+            </div>
+
+            <div>
+                <p>Album : {{ $rep.Album }}</p><br>
+                <label><input type="radio" name="score{{$i}}album" value="0" required checked> 0</label>
+                <label><input type="radio" name="score{{$i}}album" value="1" required> 1</label>
+                <label><input type="radio" name="score{{$i}}album" value="2" required> 2</label>
+            </div>
+
+            <div>
+                <p>Groupe : {{ $rep.GrpMusique }}</p><br>
+                <label><input type="radio" name="score{{$i}}groupe" value="0" required checked> 0</label>
+                <label><input type="radio" name="score{{$i}}groupe" value="1" required> 1</label>
+                <label><input type="radio" name="score{{$i}}groupe" value="2" required> 2</label>
+            </div>
+
+            <div>
+                <p>Instrument : {{ $rep.InstrumentMusique }}</p><br>
+                <label><input type="radio" name="score{{$i}}instrument" value="0" required checked> 0</label>
+                <label><input type="radio" name="score{{$i}}instrument" value="1" required> 1</label>
+                <label><input type="radio" name="score{{$i}}instrument" value="2" required> 2</label>
+            </div>
+
+            <div>
+                <p>Feat : {{ $rep.Feat }}</p><br>
+                <label><input type="radio" name="score{{$i}}feat" value="0" required checked> 0</label>
+                <label><input type="radio" name="score{{$i}}feat" value="1" required> 1</label>
+                <label><input type="radio" name="score{{$i}}feat" value="2" required> 2</label>
+            </div>
+        </div>
+    {{end}}
+
+    <button type="submit">Continuer la manche ou afficher le scoreboard</button>
+</form>
+
+</body>
+</html>

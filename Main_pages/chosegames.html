@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>Musica | Choix des jeux</title>
+</head>
+<body>
+    {{ template "header" . }}
+    <h1>Choisissez un jeu   </h1>
+    <p>Code de la salle : {{.RoomCode}}</p>
+    <form action="/bt" method="post">
+        <button type="submit">Blind test</button>
+    </form>
+
+    <form action="/pb" method="post">
+        <button type="submit">Petit bac</button>
+    </form>
+
+    {{if eq .Status "Host"}}
+        <form action="/deleteroom" method="post">
+            <button type="submit">Supprimer la salle</button>
+        </form>
+    {{else}}
+        <form action="/leaveroom" method="post">
+            <button type="submit">Quitter la salle</button>
+        </form>
+    {{end}}
+
+    <!-- <form action="http://127.0.0.1/login" method="post">
+        <button type="submit">Connexion à Spotify</button>  
+    </form> -->
+</body>
+</html>

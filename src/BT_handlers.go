@@ -1,0 +1,147 @@
+package musica
+
+import (
+	"html/template"
+	"net/http"
+	"time"
+)
+
+type Reponse struct {
+	Reponse string
+	Points  int
+}
+
+type BT_Joueur struct {
+	Nom   string
+	Tours []Reponse
+}
+
+var bt_joueurs []BT_Joueur
+var Jactuel int = 0 //pr index comme explicat° gabriel dnas petitbac
+var TourActu2 int = 0
+var MaxTour2 = 4
+
+var Timerep time.Time
+
+func pageA(w http.ResponseWriter, r *http.Request) {
+
+	tmpl, err := template.ParseFiles("BT_pages/pageA.html", "./Templates/headerTmpl.html")
+	if err != nil {
+		http.Error(w, "erreur de chargement", http.StatusInternalServerError)
+		return
+	}
+	tmpl.Execute(w, nil)
+
+}
+
+func redirectgame(w http.ResponseWriter, r *http.Request) {
+	if r.Method == "POST" {
+		nom := r.FormValue("joueur")
+
+		bt_joueurs = append(bt_joueurs, BT_Joueur{
+			Nom:   nom,
+			Tours: []Reponse{},
+		})
+		if len(bt_joueurs) == 1 {
+			Jactuel = 0
+			TourActu2 = 0
+		}
+
+		http.Redirect(w, r, "/bt_music", http.StatusSeeOther)
+		return
+	}
+}
+
+func Getmusic(w http.ResponseWriter, r *http.Request) {
+
+	if TourMaxAtteint2() {
+		http.Redirect(w, r, "/bt_scoreboard", http.StatusSeeOther)
+		return
+	}
+
+	Timerep = time.Now() //recopie du petitbac si jamais voir si probl comme gene de L
+
+	tmpl, err := template.ParseFiles("BT_pages/music.html", "./Templates/headerTmpl.html")
+	if err != nil {
+		http.Error(w, "erreur chargement", http.StatusInternalServerError)
+		return
+	}
+	tmpl.Execute(w, nil)
+
+}
+
+func TourMaxAtteint2() bool {
+	return Jactuel >= len(bt_joueurs)
+}
+
+func Veriftour2(w http.ResponseWriter, r *http.Request) {
+	reponse := r.FormValue("reponse")
+
+	Tecoule := time.Since(Timerep) //durée de rep (exemple 2 de geeksforgeeks internet)
+	sec := int(Tecoule.Seconds())  //durée en nbr de sec genre 2sec donc 15-2 etc (exemple 1 de geeksforgeeks internet)
+
+	points := 15 - sec
+	if points < 0 {
+		points = 0
+	}
+
+	bt_joueurs[Jactuel].Tours = append(bt_joueurs[Jactuel].Tours, Reponse{
+		Reponse: reponse,
+		Points:  points,
+	})
+
+	TourActu2++
+
+	if TourActu2 >= MaxTour2 {
+		Jactuel++
+		TourActu2 = 0
+		if Jactuel >= len(bt_joueurs) {
+			http.Redirect(w, r, "/bt_scoreboard", http.StatusSeeOther)
+			return
+
+		}
+	}
+	http.Redirect(w, r, "/bt_pret", http.StatusSeeOther)
+
+}
+
+func pretT(w http.ResponseWriter, r *http.Request) {
+	if Jactuel >= len(bt_joueurs) {
+		http.Redirect(w, r, "/bt_scoreboard", http.StatusSeeOther)
+		return
+	}
+	tmpl, err := template.ParseFiles("BT_pages/pret.html", "./Templates/headerTmpl.html")
+	if err != nil {
+		http.Error(w, "erreur chargement", http.StatusInternalServerError)
+		return
+	}
+	pret := struct {
+		Joueur string
+		Max    int
+	}{
+		Joueur: bt_joueurs[Jactuel].Nom,
+		Max:    MaxTour2,
+	}
+	tmpl.Execute(w, pret)
+}
+
+func Scoreboard2(w http.ResponseWriter, r *http.Request) {
+
+	tmpl, err := template.ParseFiles("BT_pages/scoreboard2.html", "./Templates/headerTmpl.html")
+	if err != nil {
+		http.Error(w, "erreur chargemet ", http.StatusInternalServerError)
+		return
+	}
+
+	tmpl.Execute(w, bt_joueurs)
+
+}
+
+func ResetP(w http.ResponseWriter, r *http.Request) {
+	bt_joueurs = []BT_Joueur{}
+	Jactuel = 0
+	TourActu2 = 0
+
+	http.Redirect(w, r, "/bt", http.StatusSeeOther)
+
+}

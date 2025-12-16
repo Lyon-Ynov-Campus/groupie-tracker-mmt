@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>Musica | Inscription</title>
+</head>
+<body>
+    <h1>Bienvenue sur Musica !</h1>
+    <form action="/checkregister" method="post">
+        {{if or (eq .AccountError "Cet email est déjà utilisé. Veuillez réessayer.") (eq .AccountError "Les mots de passe ne correspondent pas. Veuillez réessayer.") (eq .AccountError "La taille du mot de passe doit être d'au moins 12 caracères. Veuillez réessayer.") (eq .AccountError "La composition du mot de passe de respecte pas les critères attendus. Veuillez réessayer.") }}
+            <label for="username">Nom d'utilisateur :</label>
+            <input type="text" id="username" name="username" value="{{.Username}}" required>
+            <br><br>
+            <label for="email">E-Mail :</label>
+            <input type="text" id="email" name="email" value="{{.Email}}" required>
+            <br><br>
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <label for="confpassword">Confirmer le mot de passe :</label>
+            <input type="password" id="confpassword" name="confpassword" required>
+            <p style="color:red;">{{.AccountError}}</p>
+        {{else}}
+            <label for="username">Nom d'utilisateur :</label>
+            <input type="text" id="username" name="username" required>
+            <br><br>
+            <label for="email">E-Mail :</label>
+            <input type="text" id="email" name="email" required>
+            <br><br>
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <label for="confpassword">Confirmer le mot de passe :</label>
+            <input type="password" id="confpassword" name="confpassword" required>
+        {{end}}
+        <p>Le mot de passe doit respecter les critères suivants :</p>
+        <ul>
+            <li>Au moins 1 lettre majuscule</li>
+            <li>Au moins 1 lettre minuscule</li>
+            <li>Au moins 1 chiffre</li>
+            <li>Au moins 1 caracère spécial (!"#$%&'()*+,\-./:;<=>?@^_{|}~)</li>
+            <li>Sans accents</li>
+            <li>Sans espaces</li>
+        </ul>
+        <input type="submit" value="S'inscrire">
+    </form>
+    <form action="/" method="post">
+        <input type="submit" value="J'ai déjà un compte">
+    </form>
+</body>
+</html> 
