@@ -3,8 +3,6 @@ package musica
 import (
 	"log"
 	"net/http"
-
-	appconfig "musica/src/API_config"
 )
 
 const serverAddr = "127.0.0.1:8000"
@@ -99,10 +97,6 @@ func StartServer() {
 	http.HandleFunc("/bt_scoreboard", Scoreboard2)
 	http.HandleFunc("/bt_pret", pretT)
 	http.HandleFunc("/bt_reset", ResetP)
-
-	http.HandleFunc("/spot_login", appconfig.HandleLogin)
-	http.HandleFunc("/spot_callback", appconfig.HandleCallback)
-	http.HandleFunc("/spot_me", appconfig.HandleMe)
 
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
