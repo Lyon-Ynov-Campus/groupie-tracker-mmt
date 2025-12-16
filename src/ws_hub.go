@@ -1,10 +1,10 @@
 package musica
 
 type Hub struct {
-	Clients    map[*Client]bool
-	Broadcast  chan []byte
-	Register   chan *Client
-	Unregister chan *Client
+	Clients    map[*Client]bool //client connectes
+	Broadcast  chan []byte      //C pr diffusion message a T
+	Register   chan *Client     //C pr ajouter un clien t
+	Unregister chan *Client     //C pr retirner un cliet n
 }
 
 func NewHub() *Hub {
