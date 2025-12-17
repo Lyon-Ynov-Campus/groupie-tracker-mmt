@@ -9,7 +9,7 @@ import (
 
 var upgrader = websocket.Upgrader{
 	CheckOrigin: func(r *http.Request) bool {
-		return true // à sécuriser plus tard (autorise T connexion veant de n'importe ou )
+		return true
 	},
 }
 
@@ -23,13 +23,19 @@ func ServerWS(hub *Hub, w http.ResponseWriter, r *http.Request) {
 	if cookie, err := r.Cookie("username"); err == nil {
 		username = cookie.Value //recup pseudo depuis le C
 	}
-	fmt.Println("connexion WebSockte de :", username)
+
+	room := r.URL.Query().Get("room")
+	if room == "" {
+		room = "par déf"
+	}
+	fmt.Println("connexion WebSockte :", username, "dans la room", room)
 
 	client := &Client{
 		Hub:      hub,
 		Conn:     conn,
-		Send:     make(chan []byte),
+		Send:     make(chan Message),
 		Username: username, //stock pseudo dnas client
+		Room:     room,
 	}
 
 	hub.Register <- client

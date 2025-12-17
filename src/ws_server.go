@@ -1,13 +1,12 @@
 package musica
 
 import (
-	musica "musica/src"
 	"net/http"
 )
 
 func StartWSServer() { // local donc pas besoin de clé
 
-	hub := musica.NewHub() //sinon trouve pas
+	hub := NewHub() //sinon trouve pas
 	go hub.Run()
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -19,7 +18,7 @@ func StartWSServer() { // local donc pas besoin de clé
 	})
 
 	http.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
-		musica.ServerWS(hub, w, r)
+		ServerWS(hub, w, r)
 	})
 
 }

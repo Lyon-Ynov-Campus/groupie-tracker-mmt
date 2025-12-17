@@ -6,6 +6,7 @@ import (
 	"time"
 )
 
+// mettre commentaire de cahier
 type Reponse struct {
 	Reponse string
 	Points  int
@@ -144,4 +145,124 @@ func ResetP(w http.ResponseWriter, r *http.Request) {
 
 	http.Redirect(w, r, "/bt", http.StatusSeeOther)
 
+}
+
+func BT_pr(c *Client, msg Message) { //J pret
+	game := GetOrCreateBTGame(c.Room)
+
+	if game.Players[c.Username] == nil {
+		game.Players[c.Username] = &BTPlayer{
+			Name:  c.Username,
+			Score: 0,
+		}
+	}
+
+	if len(game.Players) >= 1 {
+		BT_sr(c.Hub, game)
+	}
+
+}
+
+func BT_sr(h *Hub, game *BTGame) {
+	if game.RoundIndex >= game.Config.MaxRounds {
+		endBTGame(h, game)
+		return
+	}
+
+	track, err := MA(game.Config.Playlist)
+	if err != nil {
+		return
+	}
+
+	game.Current = track
+	game.StartTime = time.Now()
+	game.RoundIndex++
+
+	h.Broadcast <- Message{
+		Type: "bt_start_round",
+		Room: game.Room,
+		Info: map[string]interface{}{
+			"round": game.RoundIndex,
+		},
+	}
+
+	h.Broadcast <- Message{
+		Type: "bt_play_song",
+		Room: game.Room,
+		Info: nil,
+	}
+}
+
+func BT_pa(c *Client, msg Message) {
+	game := GetOrCreateBTGame(c.Room)
+	if game.Current == nil {
+		return
+	}
+
+	dataMap, ok := msg.Info.(map[string]interface{})
+	if !ok {
+		return
+	}
+
+	answer := dataMap["answer"].(string)
+
+	TE := time.Since(game.StartTime)
+	sec := int(TE.Seconds())
+	points := game.Config.AnswerTime - sec
+	if points < 0 {
+		points = 0
+	}
+
+	player := game.Players[c.Username]
+	if player != nil {
+		player.Score += points
+	}
+
+	c.Hub.Broadcast <- Message{
+		Type: "bt_round_result",
+		Room: c.Room,
+		Info: map[string]interface{}{
+			"player": c.Username,
+			"points": points,
+			"answer": answer,
+		},
+	}
+
+	scores := []map[string]interface{}{}
+	for _, p := range game.Players {
+		scores = append(scores, map[string]interface{}{
+			"player": p.Name,
+			"score":  p.Score,
+		})
+	}
+
+	c.Hub.Broadcast <- Message{
+		Type: "bt_score_update",
+		Room: c.Room,
+		Info: map[string]interface{}{
+			"scores": scores,
+		},
+	}
+
+	BT_sr(c.Hub, game)
+}
+
+func endBTGame(h *Hub, game *BTGame) {
+	game.Finished = true
+
+	scores := []map[string]interface{}{}
+	for _, p := range game.Players {
+		scores = append(scores, map[string]interface{}{
+			"player": p.Name,
+			"score":  p.Score,
+		})
+	}
+
+	h.Broadcast <- Message{
+		Type: "bt_game_over",
+		Room: game.Room,
+		Info: map[string]interface{}{
+			"final_scores": scores,
+		},
+	}
 }

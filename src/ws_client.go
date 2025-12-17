@@ -1,14 +1,17 @@
 package musica
 
 import (
+	"encoding/json"
+
 	"github.com/gorilla/websocket"
 )
 
 type Client struct {
 	Hub      *Hub
 	Conn     *websocket.Conn
-	Send     chan []byte
+	Send     chan Message
 	Username string
+	Room     string
 }
 
 func (c *Client) ReadPump() {
@@ -18,26 +21,43 @@ func (c *Client) ReadPump() {
 	}()
 
 	for {
-		_, message, err := c.Conn.ReadMessage()
+		_, mb, err := c.Conn.ReadMessage() //donner envoyer client(src stackoverflow 2eme if ligne)
 		if err != nil {
-			break //si client ferme connexion le break fait sortir de la bcl
+			break
 		}
-		message = []byte(c.Username + ": " + string(message))
-		c.Hub.Broadcast <- message //envoie du mess au hub pr diffusion a T le monde
 
+		var msg Message
+		if err := json.Unmarshal(mb, &msg); err != nil {
+			continue
+		}
+
+		msg.Room = c.Room
+
+		switch msg.Type {
+
+		case "bt_player_ready":
+			BT_pr(c, msg)
+
+		case "bt_player_answer":
+			BT_pa(c, msg)
+
+		default:
+
+			c.Hub.Broadcast <- msg
+		}
 	}
-
 }
 
 func (c *Client) WritePump() {
 	defer c.Conn.Close() //ferme connexion qdla func se termine pr secur
 
 	for {
-		message, ok := <-c.Send
+		msg, ok := <-c.Send
 		if !ok {
 			c.Conn.WriteMessage(websocket.CloseMessage, []byte{})
 			return //si canal fermer on arrete
 		}
-		c.Conn.WriteMessage(websocket.TextMessage, message)
+		jsonMsg, _ := json.Marshal(msg)
+		c.Conn.WriteMessage(websocket.TextMessage, jsonMsg)
 	}
 }

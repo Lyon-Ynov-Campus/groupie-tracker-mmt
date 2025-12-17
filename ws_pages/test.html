@@ -6,38 +6,50 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>WebSocket Test</h1>
-  <input id="msg" placeholder="Message à envoyer" />
-  <button onclick="sendMessage()">Envoyer</button>
-  <ul id="log"></ul>
+    
+    <h1>Test Blind Test WebSocket</h1>
 
-  <script>
-    const socket = new WebSocket("ws://localhost:8000/ws"); //mettre dnas la C de pw (ouvre connexion entre navigteur et server go)
+    
 
-    socket.onopen = () => { //quand connexion le ws s'ouvre 
-      log("Connecté au WebSocket");
+    
+   
+
+   
+    <script>
+    
+        const socket = new WebSocket("ws://127.0.0.1:8000/ws?room=bt1");
+
+    
+
+    socket.onmessage = (event) => {
+        const msg = JSON.parse(event.data);
+
+        switch (msg.type) {
+            case "bt_start_round":            
+                break;
+
+            case "bt_play_song":           
+                break;
+
+            case "bt_round_result":            
+                break;
+
+            case "bt_score_update":
+                break;
+                
+            case "bt_game_over":
+                break;
+        }
     };
+function envoyerReponse(rep) {
+    socket.send(JSON.stringify({
+        type: "bt_pa",
+        info: { answer: rep }
+    }));
+}
 
-    socket.onmessage = (event) => { //quand le s recoit mess cette func se declenche 
-      log("Message reçu : " + event.data);
-    };
-
-    socket.onerror = (error) => { //si erreru arrive avec ws cette func est app
-      log("Erreur WebSocket : " + error.message);
-    };
-
-    function sendMessage() { //func appeler quand on clique sur envoyer (recupere le message pr envoter au ws)
-      const msg = document.getElementById("msg").value;
-      socket.send(msg);
-      log("Message envoyé : " + msg);
-    }
-
-    function log(message) { //sert jsute a afifcher un elssage dnas la page
-      const li = document.createElement("li");
-      li.textContent = message;
-      document.getElementById("log").appendChild(li);
-    }
-  </script>
+    </script>
 
 </body>
 </html>
+
