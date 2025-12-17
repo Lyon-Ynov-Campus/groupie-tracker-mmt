@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Petit Bac</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    {{ template "header" . }}
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">Petit Bac</div>
+            <h1>Fin de la partie</h1>
+            <p class="muted">Tu as manqué de temps ou un joueur a été plus vite. Tu peux valider les points maintenant.</p>
+            <form action="/pb_redirectpoint" method="post" class="btn-row">
+                <button class="btn">Valider les points</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

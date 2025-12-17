@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>Musica | Choix des jeux</title>
+</head>
+<body>
+    {{ template "header" . }}
+    <main class="page">
+        <section class="card stack">
+            <div class="section-header">
+                <div>
+                    <h1>Choisis ton jeu</h1>
+                    <!-- <p>Code de la salle : <span class="code">{{.RoomCode}}</span></p> -->
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="card stack">
+                <h2>Blind test</h2>
+                <p>Devine le titre à partir d'un extrait.</p>
+                <form action="/bt" method="post" class="btn-row">
+                    <button type="submit">Lancer</button>
+                </form>
+            </article>
+            <article class="card stack">
+                <h2>Petit bac</h2>
+                <p>Une lettre, cinq catégories : réponds vite.</p>
+                <form action="/pb" method="post" class="btn-row">
+                    <button type="submit">Lancer</button>
+                </form>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>Musica | BlindTest</title>
+</head>
+<body>
+    {{ template "header" . }}
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">BlindTest</div>
+            <h1>Le tour est terminé</h1>
+            <p>Quand tout le monde est prêt, enchaîne directement.</p>
+            <form action="/bt_music" method="get" class="btn-row">
+                <button type="submit">Lancer le tour suivant</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

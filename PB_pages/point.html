@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Petit Bac</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    {{ template "header" . }}
+
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">Petit Bac</div>
+            <h1>Validation du tour</h1>
+            <p class="muted">Attribue 0, 1 ou 2 points par catégorie.</p>
+
+            <form method="POST" action="/pb_point" class="stack">
+                {{range $i, $j := .Joueurs}} 
+                {{ $rep := index $j.Reponses $.Tour }}
+                <div class="score-card stack">
+                    <h3>{{ $j.Nom }}</h3>
+
+                    <div>
+                        <p>Artiste : {{ $rep.Artiste }}</p>
+                        <div class="radio-row">
+                            <label><input type="radio" name="score{{$i}}artiste" value="0" required checked> 0</label>
+                            <label><input type="radio" name="score{{$i}}artiste" value="1" required> 1</label>
+                            <label><input type="radio" name="score{{$i}}artiste" value="2" required> 2</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p>Album : {{ $rep.Album }}</p>
+                        <div class="radio-row">
+                            <label><input type="radio" name="score{{$i}}album" value="0" required checked> 0</label>
+                            <label><input type="radio" name="score{{$i}}album" value="1" required> 1</label>
+                            <label><input type="radio" name="score{{$i}}album" value="2" required> 2</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p>Groupe : {{ $rep.GrpMusique }}</p>
+                        <div class="radio-row">
+                            <label><input type="radio" name="score{{$i}}groupe" value="0" required checked> 0</label>
+                            <label><input type="radio" name="score{{$i}}groupe" value="1" required> 1</label>
+                            <label><input type="radio" name="score{{$i}}groupe" value="2" required> 2</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p>Instrument : {{ $rep.InstrumentMusique }}</p>
+                        <div class="radio-row">
+                            <label><input type="radio" name="score{{$i}}instrument" value="0" required checked> 0</label>
+                            <label><input type="radio" name="score{{$i}}instrument" value="1" required> 1</label>
+                            <label><input type="radio" name="score{{$i}}instrument" value="2" required> 2</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p>Feat : {{ $rep.Feat }}</p>
+                        <div class="radio-row">
+                            <label><input type="radio" name="score{{$i}}feat" value="0" required checked> 0</label>
+                            <label><input type="radio" name="score{{$i}}feat" value="1" required> 1</label>
+                            <label><input type="radio" name="score{{$i}}feat" value="2" required> 2</label>
+                        </div>
+                    </div>
+                </div>
+                {{end}}
+
+                <button type="submit">Continuer la manche ou afficher le scoreboard</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

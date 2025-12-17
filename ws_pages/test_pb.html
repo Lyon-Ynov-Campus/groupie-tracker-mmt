@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Petit Bac</h1>
+
+    <script>
+        const socket = new WebSocket ("ws://127.0.0.1:8000/ws?room=pb1"); 
+
+        socket.onmessage=(event)=>{
+            const msg=JSON.parse(event.data); 
+
+            switch (msg.type){
+                case "pb_start_round"://server annonce debut du tour 
+                    break;
+
+                case "pb_score_update"://server envoi score update 
+                    break;
+
+            }
+        };
+
+        
+    </script>
+</body>
+</html>

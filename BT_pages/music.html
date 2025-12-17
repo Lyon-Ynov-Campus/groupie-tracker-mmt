@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>Musica | BlindTest</title>
+</head>
+<body>
+    {{ template "header" . }}
+    <main class="page">
+        <section class="card stack">
+            <div class="section-header">
+                <div>
+                    <div class="pill">BlindTest</div>
+                    <h1>Devine l'extrait</h1>
+                    <p>Écoute la piste et envoie rapidement un titre ou un artiste.</p>
+                </div>
+            </div>
+            {{if .Error}}
+            <div class="alert">{{.Error}}</div>
+            {{end}}
+        </section>
+
+        {{if .Track.PreviewURL}}
+        <section class="card panel">
+            <div class="audio-card">
+                <audio id="deezer-preview" src="{{.Track.PreviewURL}}" preload="auto" autoplay controls controlsList="nodownload noplaybackrate noremoteplayback"></audio>
+                <div class="cover-row">
+                    <span class="pill">Lecture en cours...</span>
+                    {{if .Track.CoverURL}}<img src="{{.Track.CoverURL}}" alt="Pochette du titre">{{end}}
+                </div>
+                <p class="small-text">Extrait de 30 secondes via Deezer.</p>
+            </div>
+        </section>
+        {{else}}
+        <section class="card">
+            <div class="alert">Aucune piste n'a pu être chargée. Recharge pour obtenir un nouvel extrait.</div>
+        </section>
+        {{end}}
+
+        <section class="card panel">
+            <form action="/bt_veriftour" method="POST" class="stack">
+                <label for="reponse">Ta réponse :</label>
+                <input id="reponse" type="text" name="reponse" autocomplete="off" placeholder="Titre ou artiste">
+                <div class="btn-row">
+                    <input type="submit" value="Valider">
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

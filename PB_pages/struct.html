@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Petit Bac</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    {{ template "header" . }}
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">Petit Bac</div>
+            <h1>Lettre tirée : {{.}}</h1>
+            <p class="muted">Une réponse par catégorie, reste rapide.</p>
+
+            <form method="POST" action="/pb_configfin" class="stack">
+                <input type="hidden" name="lettre" value="{{.}}">
+
+                <label>Artiste :</label>
+                <input type="text" name="artiste" placeholder="{{.}}...">
+
+                <label>Album :</label>
+                <input type="text" name="album" placeholder="{{.}}...">
+
+                <label>Groupe de musique :</label>
+                <input type="text" name="groupe" placeholder="{{.}}...">
+
+                <label>Instrument de musique :</label>
+                <input type="text" name="instrument" placeholder="{{.}}...">
+
+                <label>Featuring :</label>
+                <input type="text" name="feat" placeholder="{{.}}...">
+                
+                <div class="btn-row">
+                    <input type="submit" value="Valider">
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

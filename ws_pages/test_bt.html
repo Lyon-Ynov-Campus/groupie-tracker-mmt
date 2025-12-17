@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Test Blind Test WebSocket</h1>
+
+    
+
+    
+   
+
+   
+    <script>
+    
+        const socket = new WebSocket("ws://127.0.0.1:8000/ws?room=bt1");//ouvre connexion ws sur server 
+
+    
+
+    socket.onmessage = (event) => {
+        const msg = JSON.parse(event.data);
+
+        switch (msg.type) { //BT pr repere
+            case "bt_start_round":     //server annonce debut du tour        
+                break;
+
+            case "bt_play_song":         //  music jouer
+                break;
+
+            case "bt_round_result":            //server envoie resultat du tour
+                break;
+
+            case "bt_score_update": //il envoie score mis a jour 
+                break;
+                
+            case "bt_game_over"://annonce fin du jeu 
+                break;
+            
+        }
+    };
+function envoyerReponse(rep) { //envoi rep BT
+    socket.send(JSON.stringify({
+        type: "bt_pa",
+        info: { answer: rep }
+    }));
+}
+
+
+    </script>
+
+</body>
+</html>
+

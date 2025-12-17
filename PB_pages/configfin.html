@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Petit Bac</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    {{ template "header" . }}
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">Petit Bac</div>
+            <h1>Fin de la partie</h1>
+            <p class="muted">Le temps est écoulé ou un joueur a été plus rapide.</p>
+            <form action="/pb_point" method="post" class="btn-row">
+                <button type="submit">Continuer</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
