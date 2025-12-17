@@ -30,6 +30,9 @@ var userInfos UserInfos
 
 func StartServer() {
 
+	hub := NewHub() //sinon trouve pas
+	go hub.Run()
+
 	//Handlers corps principal
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		loginHandler(w, r, &userInfos)
@@ -101,6 +104,16 @@ func StartServer() {
 	http.HandleFunc("/bt_scoreboard", BT_Scoreboard)
 	http.HandleFunc("/bt_reset", BT_Reset)
 	http.HandleFunc("/bt_leave", BT_Leave)
+
+	//Handlers Websocket
+
+	http.HandleFunc("/test", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "WS_pages/test.html")
+	})
+
+	http.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
+		ServerWS(hub, w, r)
+	})
 
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))

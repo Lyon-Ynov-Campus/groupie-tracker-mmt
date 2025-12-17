@@ -32,7 +32,7 @@ type BTGame struct {
 
 var btGames = make(map[string]*BTGame)
 
-func GetOrCreateBTGame(room string) *BTGame {
+func btGame(room string) *BTGame {
 	game, ok := btGames[room]
 	if !ok {
 		game = &BTGame{

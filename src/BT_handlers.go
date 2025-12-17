@@ -166,39 +166,47 @@ func BT_Reset(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/bt", http.StatusSeeOther)
 
 }
+func BT_Leave(w http.ResponseWriter, r *http.Request) {
+	bt_joueurs = []BT_Joueur{}
+	Jactuel = 0
+	TourActu2 = 0
+
+	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+
+}
 
 func BT_pr(c *Client, msg Message) { //J pret
-	game := GetOrCreateBTGame(c.Room)
+	game := btGame(c.Room) //recup ou creer la parte BT
 
-	if game.Players[c.Username] == nil {
+	if game.Players[c.Username] == nil { //si le joueur n'existe pas on l'ajoue
 		game.Players[c.Username] = &BTPlayer{
 			Name:  c.Username,
 			Score: 0,
 		}
 	}
 
-	if len(game.Players) >= 1 {
+	if len(game.Players) >= 1 { //si au - un est present on lance
 		BT_sr(c.Hub, game)
 	}
 
 }
 
-func BT_sr(h *Hub, game *BTGame) {
+func BT_sr(h *Hub, game *BTGame) { //si nbr max atteint fin du jeu
 	if game.RoundIndex >= game.Config.MaxRounds {
 		endBTGame(h, game)
 		return
 	}
 
-	track, err := MA(game.Config.Playlist)
+	track, err := MA(game.Config.Playlist) //on recup musique aleatoir
 	if err != nil {
 		return
 	}
 
-	game.Current = track
-	game.StartTime = time.Now()
-	game.RoundIndex++
+	game.Current = track        //stock
+	game.StartTime = time.Now() //heure
+	game.RoundIndex++           //round suivant passe
 
-	h.Broadcast <- Message{
+	h.Broadcast <- Message{ //mess pour annoncer a tout les J que nv rounds
 		Type: "bt_start_round",
 		Room: game.Room,
 		Info: map[string]interface{}{
@@ -214,31 +222,31 @@ func BT_sr(h *Hub, game *BTGame) {
 }
 
 func BT_pa(c *Client, msg Message) {
-	game := GetOrCreateBTGame(c.Room)
+	game := btGame(c.Room) //recup la partie
 	if game.Current == nil {
 		return
 	}
 
-	dataMap, ok := msg.Info.(map[string]interface{})
+	dataMap, ok := msg.Info.(map[string]interface{}) //recup donner envoter par J
 	if !ok {
 		return
 	}
 
 	answer := dataMap["answer"].(string)
 
-	TE := time.Since(game.StartTime)
+	TE := time.Since(game.StartTime) //condition du jeu
 	sec := int(TE.Seconds())
 	points := game.Config.AnswerTime - sec
 	if points < 0 {
 		points = 0
 	}
 
-	player := game.Players[c.Username]
+	player := game.Players[c.Username] //ajout des points au J
 	if player != nil {
 		player.Score += points
 	}
 
-	c.Hub.Broadcast <- Message{
+	c.Hub.Broadcast <- Message{ //envoie resultat de manche a tout les J
 		Type: "bt_round_result",
 		Room: c.Room,
 		Info: map[string]interface{}{
@@ -248,7 +256,7 @@ func BT_pa(c *Client, msg Message) {
 		},
 	}
 
-	scores := []map[string]interface{}{}
+	scores := []map[string]interface{}{} //dbl car initalise slice avec aucun elem
 	for _, p := range game.Players {
 		scores = append(scores, map[string]interface{}{
 			"player": p.Name,
@@ -267,7 +275,7 @@ func BT_pa(c *Client, msg Message) {
 	BT_sr(c.Hub, game)
 }
 
-func endBTGame(h *Hub, game *BTGame) {
+func endBTGame(h *Hub, game *BTGame) { //marque partie terminé
 	game.Finished = true
 
 	scores := []map[string]interface{}{}
@@ -285,13 +293,4 @@ func endBTGame(h *Hub, game *BTGame) {
 			"final_scores": scores,
 		},
 	}
-}
-
-func BT_Leave(w http.ResponseWriter, r *http.Request) {
-	bt_joueurs = []BT_Joueur{}
-	Jactuel = 0
-	TourActu2 = 0
-
-	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
-
 }

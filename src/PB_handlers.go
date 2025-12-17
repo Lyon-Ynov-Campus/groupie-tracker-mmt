@@ -45,6 +45,21 @@ var Finpartie bool = false
 
 var bp_replay bool
 
+func PB_GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée grâce au random
+	if len(UsedLetters) >= len(alphabet) { //si nbr de lettres déjà utilisées (len(UserLetters)) est sup ou égal au nbr T de lettre de l'alphabet (len(alphabet))
+		UsedLetters = map[rune]bool{} //on créer une nvl table de correspondance (map) vide
+	}
+
+	var reste []rune             //création de liste des lettres restantes
+	for _, l := range alphabet { //parcours toutes les L du tabl alphabet
+		if !UsedLetters[l] { // si la L n'a pas été utilisée
+			reste = append(reste, l) // si elle est neuve on ajoute dans la slice reste
+		}
+	}
+	letter := reste[rng.Intn(len(reste))] // générateur de L au H func(tire un nbr entre 0 et la len(reste)-1 de stackoverflow)
+	UsedLetters[letter] = true
+	return letter
+}
 func PB_First(w http.ResponseWriter, r *http.Request) {
 	bp_replay = false
 	// affiche page HTML "startparty.html" pr repère
@@ -59,7 +74,7 @@ func PB_Game(w http.ResponseWriter, r *http.Request) { // func differente pour p
 
 	go func() { //goroutine pr execution courante de la func (src blog grtuit pr app le dev et le cloud)+IA
 		select { // opération envoyer ou respective via canaux (internet golangdocs)
-		case <-time.After(10 * time.Second): // mdl  pris de stackoverflow (l. apres and)
+		case <-time.After(120 * time.Second): // mdl  pris de stackoverflow (l. apres and)
 			fmt.Println("Le temps est écoulé = fin de partie")
 			PEC = false
 			Fintour = true
@@ -219,18 +234,74 @@ func PB_Scoreboard(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, pb_joueurs)
 }
 
-func PB_GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée grâce au random
-	if len(UsedLetters) >= len(alphabet) { //si nbr de lettres déjà utilisées (len(UserLetters)) est sup ou égal au nbr T de lettre de l'alphabet (len(alphabet))
-		UsedLetters = map[rune]bool{} //on créer une nvl table de correspondance (map) vide
-	}
+func PB_pr(c *Client, msg Message) {
+	game := pbGame(c.Room) //on recup la partie associer a la room du J
 
-	var reste []rune             //création de liste des lettres restantes
-	for _, l := range alphabet { //parcours toutes les L du tabl alphabet
-		if !UsedLetters[l] { // si la L n'a pas été utilisée
-			reste = append(reste, l) // si elle est neuve on ajoute dans la slice reste
+	if game.Players[c.Username] == nil { //si il n'existe pas dnas la partie on le creer
+		game.Players[c.Username] = &PBPlayer{
+			Name:    c.Username,
+			Score:   0,
+			Answers: make(map[string]string),
 		}
 	}
-	letter := reste[rng.Intn(len(reste))] // générateur de L au H func(tire un nbr entre 0 et la len(reste)-1 de stackoverflow)
-	UsedLetters[letter] = true
-	return letter
+
+	PB_sr(c.Hub, game)
+}
+
+func PB_sr(h *Hub, game *PBGame) {
+	letters := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	game.Letter = string(letters[rand.Intn(len(letters))])
+	game.RoundIndex++
+
+	h.Broadcast <- Message{ //envoi au J message de type "pb_start_round"
+		Type: "pb_start_round",
+		Room: game.Room, //la room
+		Info: map[string]interface{}{
+			"round":  game.RoundIndex, //num du round
+			"letter": game.Letter,
+		},
+	}
+}
+
+func PB_pa(c *Client, msg Message) {
+	game := pbGame(c.Room) //on recup la parite de la room
+
+	data, ok := msg.Info.(map[string]interface{})
+	if !ok {
+		return
+	}
+
+	answers, ok := data["answers"].(map[string]interface{}) //recup rep envoyer par J
+	if !ok {
+		return
+	}
+
+	player := game.Players[c.Username] //" le J de la partie
+	if player == nil {
+		return
+	}
+
+	for k, v := range answers { //on enregistre chaqeu rep
+		player.Answers[k] = v.(string)
+	}
+
+	player.Score += 1
+
+	scores := []map[string]interface{}{}
+	for _, p := range game.Players {
+		scores = append(scores, map[string]interface{}{
+			"player": p.Name,
+			"score":  p.Score,
+		})
+	}
+
+	c.Hub.Broadcast <- Message{
+		Type: "pb_score_update",
+		Room: c.Room,
+		Info: map[string]interface{}{
+			"scores": scores,
+		},
+	}
+
+	PB_sr(c.Hub, game)
 }
