@@ -24,7 +24,7 @@ var MaxTour2 = 4
 
 var Timerep time.Time
 
-func pageA(w http.ResponseWriter, r *http.Request) {
+func BT_First(w http.ResponseWriter, r *http.Request) {
 
 	tmpl, err := template.ParseFiles("BT_pages/pageA.html", "./Templates/headerTmpl.html")
 	if err != nil {
@@ -35,7 +35,7 @@ func pageA(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func redirectgame(w http.ResponseWriter, r *http.Request) {
+func BT_Redirectgame(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "POST" {
 		nom := r.FormValue("joueur")
 
@@ -53,9 +53,9 @@ func redirectgame(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func Getmusic(w http.ResponseWriter, r *http.Request) {
+func BT_Getmusic(w http.ResponseWriter, r *http.Request) {
 
-	if TourMaxAtteint2() {
+	if BT_TourMaxAtteint() {
 		http.Redirect(w, r, "/bt_scoreboard", http.StatusSeeOther)
 		return
 	}
@@ -90,11 +90,7 @@ func Getmusic(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func TourMaxAtteint2() bool {
-	return Jactuel >= len(bt_joueurs)
-}
-
-func Veriftour2(w http.ResponseWriter, r *http.Request) {
+func BT_Veriftour(w http.ResponseWriter, r *http.Request) {
 	reponse := r.FormValue("reponse")
 
 	Tecoule := time.Since(Timerep) //durée de rep (exemple 2 de geeksforgeeks internet)
@@ -121,11 +117,11 @@ func Veriftour2(w http.ResponseWriter, r *http.Request) {
 
 		}
 	}
-	http.Redirect(w, r, "/bt_pret", http.StatusSeeOther)
+	http.Redirect(w, r, "/bt_ready", http.StatusSeeOther)
 
 }
 
-func pretT(w http.ResponseWriter, r *http.Request) {
+func BT_Ready(w http.ResponseWriter, r *http.Request) {
 	if Jactuel >= len(bt_joueurs) {
 		http.Redirect(w, r, "/bt_scoreboard", http.StatusSeeOther)
 		return
@@ -145,7 +141,11 @@ func pretT(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, pret)
 }
 
-func Scoreboard2(w http.ResponseWriter, r *http.Request) {
+func BT_TourMaxAtteint() bool {
+	return Jactuel >= len(bt_joueurs)
+}
+
+func BT_Scoreboard(w http.ResponseWriter, r *http.Request) {
 
 	tmpl, err := template.ParseFiles("BT_pages/scoreboard2.html", "./Templates/headerTmpl.html")
 	if err != nil {
@@ -157,7 +157,7 @@ func Scoreboard2(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func ResetP(w http.ResponseWriter, r *http.Request) {
+func BT_Reset(w http.ResponseWriter, r *http.Request) {
 	bt_joueurs = []BT_Joueur{}
 	Jactuel = 0
 	TourActu2 = 0

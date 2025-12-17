@@ -30,6 +30,7 @@ var userInfos UserInfos
 
 func StartServer() {
 
+	//Handlers corps principal
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		loginHandler(w, r, &userInfos)
 	})
@@ -79,24 +80,26 @@ func StartServer() {
 		chosegamesHandler(w, r, &userInfos)
 	})
 
-	http.HandleFunc("/pb", PB_TourDebut)
-	http.HandleFunc("/pb_configfin", PB_TourEnd)
-	http.HandleFunc("/pb_routetest", PB_Test) //redirect de la route a "/" aide gabriel
+	//Handlers PetitBac
+	http.HandleFunc("/pb", PB_First)
+	http.HandleFunc("/pb_game", PB_Game) //redirect de la route a "/" aide gabriel
 	http.HandleFunc("/pb_redirectgame", PB_Redirectgame)
-	http.HandleFunc("/pb_struct", PB_Category)
-	http.HandleFunc("/pb_veriftour", PB_VerifTour)
-	http.HandleFunc("/pb_fin", PB_TourMaxAtteintFin)
-	http.HandleFunc("/pb_scoreboard", PB_Scoreboard)
+	http.HandleFunc("/pb_configfin", PB_Configfin)
+	http.HandleFunc("/pb_endgame", PB_Endgame)
+	http.HandleFunc("/pb_struct", PB_Struct)
 	http.HandleFunc("/pb_point", PB_Point)
 	http.HandleFunc("/pb_redirectpoint", PB_RedirectPoint)
+	http.HandleFunc("/pb_veriftour", PB_VerifTour)
+	http.HandleFunc("/pb_scoreboard", PB_Scoreboard)
 
-	http.HandleFunc("/bt", pageA)
-	http.HandleFunc("/bt_music", Getmusic)
-	http.HandleFunc("/bt_redirectgame", redirectgame)
-	http.HandleFunc("/bt_veriftour", Veriftour2)
-	http.HandleFunc("/bt_scoreboard", Scoreboard2)
-	http.HandleFunc("/bt_pret", pretT)
-	http.HandleFunc("/bt_reset", ResetP)
+	//Handlers BlindTest
+	http.HandleFunc("/bt", BT_First)
+	http.HandleFunc("/bt_redirectgame", BT_Redirectgame)
+	http.HandleFunc("/bt_music", BT_Getmusic)
+	http.HandleFunc("/bt_veriftour", BT_Veriftour)
+	http.HandleFunc("/bt_ready", BT_Ready)
+	http.HandleFunc("/bt_scoreboard", BT_Scoreboard)
+	http.HandleFunc("/bt_reset", BT_Reset)
 
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
