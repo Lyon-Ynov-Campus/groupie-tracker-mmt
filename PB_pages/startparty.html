@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musica | Petit Bac</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="../static/styles.css">
 </head>
 <body>
     {{ template "header" . }}
-    <h1>La partie va commence</h1>
-    <p>Tu as 120 secondes pour répondre</p>
-    <p>Quand tu es prêt donne ton nom et clique sur le bouton :</p>
-
-    <form method="POST" action="/pb_redirectgame">
-
-
-
-        <label>Nom :</label>
-         <input type="text" name="nom"><br>
-        <input type="submit" value="Commencer la partie">
-    </form>
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">Petit Bac</div>
+            <h1>La partie va commencer</h1>
+            <p class="muted">120 secondes pour répondre, choisis ton pseudo et lance-toi.</p>
+            <form method="POST" action="/pb_redirectgame" class="stack">
+                <label for="pb-nom">Nom :</label>
+                <input id="pb-nom" type="text" name="nom" autocomplete="name" placeholder="Ton pseudo">
+                <div class="btn-row">
+                    <input type="submit" value="Commencer la partie">
+                </div>
+            </form>
+        </section>
+    </main>
 </body>
 </html> 

@@ -4,32 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musica | Petit Bac</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="../static/styles.css">
 </head>
 <body>
     {{ template "header" . }}
-     <h1>Scoreboard</h1>
-    <div class="scoreboard"> 
-        {{range .}}
-        <div class="tour">
-            <h2> Joueur : {{.Nom}}</h2><br>
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">Petit Bac</div>
+            <h1>Scoreboard</h1>
+            <p class="muted">Les réponses et les points de chaque joueur.</p>
+        </section>
 
-            {{range .Reponses}} <br>
-                <p>Artiste : {{.Artiste}}</p>
-                <p>Album : {{.Album}}</p>
-                <p>Groupe : {{.GrpMusique}}</p>
-                <p>Instrument : {{.InstrumentMusique}}</p>
-                <p>Feat : {{.Feat}}</p>
+        <section class="grid">
+            {{range .}}
+            <article class="card stack">
+                <h2>{{.Nom}}</h2>
+                <div class="stack">
+                    {{range .Reponses}}
+                        <div class="score-card stack">
+                            <p><strong>Artiste :</strong> {{.Artiste}}</p>
+                            <p><strong>Album :</strong> {{.Album}}</p>
+                            <p><strong>Groupe :</strong> {{.GrpMusique}}</p>
+                            <p><strong>Instrument :</strong> {{.InstrumentMusique}}</p>
+                            <p><strong>Feat :</strong> {{.Feat}}</p>
+                        </div>
+                    {{end}}
+                </div>
+                <div class="pill">Score total : {{.Score}}</div>
+            </article>
             {{end}}
-            <h3>Score total :{{.Score}}</h3>
-        </div>
-    {{end}}
-</div> 
-    <form action="/pb_game" method="get">
-        <button type="submit">Rejouer</button> 
-    </form>
-    <form action="/chosegames" method="post">
-        <button type="submit">Changer de jeux</button> 
-    </form>
+        </section>
+
+        <section class="card actions">
+            <form action="/pb_game" method="get">
+                <button type="submit">Rejouer</button> 
+            </form>
+            <form action="/chosegames" method="post">
+                <button type="submit" class="btn secondary">Changer de jeu</button> 
+            </form>
+        </section>
+    </main>
 </body>
 </html> 

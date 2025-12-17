@@ -3,67 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
     <title>Musica | BlindTest</title>
 </head>
 <body>
     {{ template "header" . }}
-    <main>
-        <h1>BlindTest</h1>
-        <p>Ecoute un extrait populaire depuis Deezer et tente de deviner le titre.</p>
-
-        {{if .Error}}
-        <p style="color: crimson;">{{.Error}}</p>
-        {{end}}
+    <main class="page">
+        <section class="card stack">
+            <div class="section-header">
+                <div>
+                    <div class="pill">BlindTest</div>
+                    <h1>Devine l'extrait</h1>
+                    <p>Écoute la piste et envoie rapidement un titre ou un artiste.</p>
+                </div>
+            </div>
+            {{if .Error}}
+            <div class="alert">{{.Error}}</div>
+            {{end}}
+        </section>
 
         {{if .Track.PreviewURL}}
-        <section>
-            <div>
-                <audio id="deezer-preview" src="{{.Track.PreviewURL}}" preload="auto" autoplay controls></audio>
-                <button id="force-play" type="button" hidden>Relancer la musique</button>
-                <p id="player-status">Lecture en cours...</p>
-                {{if .Track.CoverURL}}<img src="{{.Track.CoverURL}}" alt="Pochette du titre" style="max-width: 180px; border-radius: 8px;">{{end}}
+        <section class="card panel">
+            <div class="audio-card">
+                <audio id="deezer-preview" src="{{.Track.PreviewURL}}" preload="auto" autoplay controls controlsList="nodownload noplaybackrate noremoteplayback"></audio>
+                <div class="cover-row">
+                    <span class="pill">Lecture en cours...</span>
+                    {{if .Track.CoverURL}}<img src="{{.Track.CoverURL}}" alt="Pochette du titre">{{end}}
+                </div>
+                <p class="small-text">Extrait de 30 secondes via Deezer.</p>
             </div>
-            <p style="font-size: 0.9rem; color: #666;">Extrait de 30 secondes depuis le top Deezer.</p>
         </section>
         {{else}}
-        <p>Aucune piste n'a pu etre chargee. Actualise la page pour relancer un extrait.</p>
+        <section class="card">
+            <div class="alert">Aucune piste n'a pu être chargée. Recharge pour obtenir un nouvel extrait.</div>
+        </section>
         {{end}}
 
-        <form action="/bt_veriftour" method="POST" style="margin-top: 1rem;">
-            <label>Ta reponse :</label>
-            <input type="text" name="reponse" autocomplete="off" placeholder="Titre ou artiste"><br>
-            <input type="submit" value="Valider">
-        </form>
+        <section class="card panel">
+            <form action="/bt_veriftour" method="POST" class="stack">
+                <label for="reponse">Ta réponse :</label>
+                <input id="reponse" type="text" name="reponse" autocomplete="off" placeholder="Titre ou artiste">
+                <div class="btn-row">
+                    <input type="submit" value="Valider">
+                </div>
+            </form>
+        </section>
     </main>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const audio = document.getElementById('deezer-preview');
-            const playButton = document.getElementById('force-play');
-            const statusEl = document.getElementById('player-status');
-
-            if (!audio) {
-                return;
-            }
-
-            const tryPlay = () => {
-                audio.play().then(() => {
-                    statusEl.textContent = 'Lecture en cours...';
-                    playButton.hidden = true;
-                }).catch(() => {
-                    statusEl.textContent = 'Ton navigateur bloque la lecture automatique. Clique sur le bouton pour lancer la musique.';
-                    playButton.hidden = false;
-                });
-            };
-
-            playButton.addEventListener('click', tryPlay);
-            audio.addEventListener('ended', () => {
-                statusEl.textContent = "L'extrait est termine.";
-            });
-
-            tryPlay();
-        });
-    </script>
 
 </body>
 </html>

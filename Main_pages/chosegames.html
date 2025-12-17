@@ -8,28 +8,32 @@
 </head>
 <body>
     {{ template "header" . }}
-    <h1>Choisissez un jeu   </h1>
-    <p>Code de la salle : {{.RoomCode}}</p>
-    <form action="/bt" method="post">
-        <button type="submit">Blind test</button>
-    </form>
+    <main class="page">
+        <section class="card stack">
+            <div class="section-header">
+                <div>
+                    <h1>Choisis ton jeu</h1>
+                    <!-- <p>Code de la salle : <span class="code">{{.RoomCode}}</span></p> -->
+                </div>
+            </div>
+        </section>
 
-    <form action="/pb" method="post">
-        <button type="submit">Petit bac</button>
-    </form>
-
-    {{if eq .Status "Host"}}
-        <form action="/deleteroom" method="post">
-            <button type="submit">Supprimer la salle</button>
-        </form>
-    {{else}}
-        <form action="/leaveroom" method="post">
-            <button type="submit">Quitter la salle</button>
-        </form>
-    {{end}}
-
-    <!-- <form action="http://127.0.0.1/login" method="post">
-        <button type="submit">Connexion à Spotify</button>  
-    </form> -->
+        <section class="grid">
+            <article class="card stack">
+                <h2>Blind test</h2>
+                <p>Devine le titre à partir d'un extrait.</p>
+                <form action="/bt" method="post" class="btn-row">
+                    <button type="submit">Lancer</button>
+                </form>
+            </article>
+            <article class="card stack">
+                <h2>Petit bac</h2>
+                <p>Une lettre, cinq catégories : réponds vite.</p>
+                <form action="/pb" method="post" class="btn-row">
+                    <button type="submit">Lancer</button>
+                </form>
+            </article>
+        </section>
+    </main>
 </body>
 </html>

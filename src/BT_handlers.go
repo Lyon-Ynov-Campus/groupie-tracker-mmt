@@ -11,6 +11,7 @@ import (
 type Reponse struct {
 	Reponse string
 	Points  int
+	Track   string
 }
 
 type BT_Joueur struct {
@@ -24,6 +25,7 @@ var TourActu2 int = 0
 var MaxTour2 = 4
 
 var Timerep time.Time
+var currentTrack BlindTestTrack
 
 func BT_First(w http.ResponseWriter, r *http.Request) {
 
@@ -74,6 +76,9 @@ func BT_Getmusic(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// to display it on the scoreboard later
+	currentTrack = track
+
 	data := struct {
 		Track BlindTestTrack
 		Error string
@@ -105,6 +110,7 @@ func BT_Veriftour(w http.ResponseWriter, r *http.Request) {
 	bt_joueurs[Jactuel].Tours = append(bt_joueurs[Jactuel].Tours, Reponse{
 		Reponse: reponse,
 		Points:  points,
+		Track:   currentTrack.Title + " — " + currentTrack.Artist,
 	})
 
 	TourActu2++
@@ -148,7 +154,9 @@ func BT_TourMaxAtteint() bool {
 
 func BT_Scoreboard(w http.ResponseWriter, r *http.Request) {
 
-	tmpl, err := template.ParseFiles("BT_pages/scoreboard2.html", "./Templates/headerTmpl.html")
+	tmpl, err := template.New("scoreboard2.html").Funcs(template.FuncMap{
+		"add": func(a, b int) int { return a + b },
+	}).ParseFiles("BT_pages/scoreboard2.html", "./Templates/headerTmpl.html")
 	if err != nil {
 		http.Error(w, "erreur chargemet ", http.StatusInternalServerError)
 		return

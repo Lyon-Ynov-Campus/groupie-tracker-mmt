@@ -3,29 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
     <title>Musica | BlindTest</title>
 </head>
 <body>
     {{ template "header" . }}
-    <h1>Scoreboard des 4 tours</h1>
-    {{range .}}
-    <h2>Joueur : {{.Nom}}</h2>
+    <main class="page">
+        <section class="card stack">
+            <div class="section-header">
+                <div>
+                    <div class="pill">BlindTest</div>
+                    <h1>Scoreboard des 4 tours</h1>
+                    <p>Résumé rapide des réponses de chaque joueur.</p>
+                </div>
+            </div>
+        </section>
 
-<ul>
-    {{range .Tours}}
-        <li>{{.Reponse}} : {{.Points}} points</li>
-    {{end}}
-</ul>
-{{end}}
+        <section class="grid">
+            {{range .}}
+            <article class="card stack">
+                <div class="section-header">
+                    <h2>{{.Nom}}</h2>
+                </div>
+                <div class="score-grid">
+                    {{range $i, $t := .Tours}}
+                        <div class="score-card stack">
+                            <div class="pill">Tour {{add $i 1}} / 4</div>
+                            <p class="muted">Titre joué :</p>
+                            <p><strong>{{if $t.Track}}{{$t.Track}}{{else}}Titre indisponible{{end}}</strong></p>
+                            <p><strong>Réponse :</strong> {{$t.Reponse}}</p>
+                            <div class="pill">{{$t.Points}} points</div>
+                        </div>
+                    {{end}}
+                </div>
+            </article>
+            {{end}}
+        </section>
 
-<h1>la manche est terminée</h1>
-    <p>tu as joué 4 tours</p>
-    <form action="/bt_reset" method="GET">
-        <button type="submit">relancer une manche </button> 
-    </form>
-    <form action="/bt_leave" method="post">
-        <button type="submit">Changer de jeux</button> 
-    </form>
+        <section class="card stack">
+            <h2>La manche est terminée</h2>
+            <p class="muted">Tu as joué 4 tours, relance ou change de jeu.</p>
+            <div class="actions">
+                <form action="/bt_reset" method="GET">
+                    <button type="submit">Relancer une manche</button>
+                </form>
+                <form action="/bt_leave" method="post">
+                    <button type="submit" class="btn secondary">Changer de jeu</button>
+                </form>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
-<!-- rediriger vers route de salle de jeu et pas mettre "/" mais celle de salle de jeu -->

@@ -3,16 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
     <title>Musica | BlindTest</title>
 </head>
 <body>
     {{ template "header" . }}
-    <h1>Bienvenue sur le BlindTest</h1>
-
-    <form action="/bt_redirectgame" method="post">
-        <label>Nom :</label>
-        <input type="text" name="joueur"><br>
-        <input type="submit" value="Commencer la partie">
-    </form>
+    <main class="page">
+        <section class="card stack">
+            <div class="pill">BlindTest</div>
+            <h1>Prêt à jouer ?</h1>
+            <p>Entre ton pseudo et rejoins la partie.</p>
+            <form action="/bt_redirectgame" method="post" class="stack">
+                <label for="joueur">Nom :</label>
+                <input id="joueur" type="text" name="joueur" autocomplete="name" placeholder="Ton pseudo">
+                <div class="btn-row">
+                    <input type="submit" value="Commencer la partie">
+                </div>
+            </form>
+        </section>
+    </main>
 </body>
 </html>
