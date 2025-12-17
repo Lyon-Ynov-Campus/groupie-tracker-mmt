@@ -13,7 +13,7 @@
             <div class="section-header">
                 <div>
                     <h1>Choisis ton jeu</h1>
-                    <!-- <p>Code de la salle : <span class="code">{{.RoomCode}}</span></p> -->
+                    <p>Code de la salle : <span class="code">{{.RoomCode}}</span></p>
                 </div>
             </div>
         </section>
@@ -21,7 +21,7 @@
         <section class="grid">
             <article class="card stack">
                 <h2>Blind test</h2>
-                <p>Devine le titre à partir d'un extrait.</p>
+                <p>Devine le titre à partir d'un extrait Deezer.</p>
                 <form action="/bt" method="post" class="btn-row">
                     <button type="submit">Lancer</button>
                 </form>
@@ -33,6 +33,18 @@
                     <button type="submit">Lancer</button>
                 </form>
             </article>
+        </section>
+
+        <section class="card actions">
+            {{if eq .Status "Host"}}
+                <form action="/deleteroom" method="post">
+                    <button type="submit" class="btn secondary">Supprimer la salle</button>
+                </form>
+            {{else}}
+                <form action="/leaveroom" method="post">
+                    <button type="submit" class="btn secondary">Quitter la salle</button>
+                </form>
+            {{end}}
         </section>
     </main>
 </body>
