@@ -44,7 +44,9 @@ Dans le **Petit Bac**, le serveur envoie une lettre aléatoire aux joueurs qui d
 
 Dans le **Blind Test**, le serveur récupère une musique via l’API, lance le round et attend les réponses des joueurs. Les points sont attribués en fonction de la rapidité, puis les scores sont mis à jour instantanément. 
 
-À la fin d’une partie, les joueurs voient leur **classement final** et peuvent revenir au menu pour choisir un **autre jeu** ou **recommencer une partie**. 
+À la fin d’une partie, les joueurs voient leur **classement final** et peuvent revenir au menu pour choisir un **autre jeu** ou **recommencer une partie**.
+
+ATTENTION : Pour une meilleure expérience utilisateurs, ne pas naviguer avec les flèches "retour" du navigateur, ne modifiez également pas les liens manuellement !
 
 
 ## Utilisation d'IA respectueuse CONCERNANT MARJANE : 
