@@ -1,4 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/ZND1-UNW)
+
 Présentation : 
 
 Ce projet est une plateforme web proposant deux mini‑jeux : le Petit Bac et le Blind Test. Le serveur est développé en Go et communique avec les navigateurs des joueurs grâce à un système de WebSocket. Cela permet d’envoyer et de recevoir des messages en temps réel, ce qui est indispensable pour gérer les rounds, les réponses et les scores de plusieurs joueurs simultanément.
