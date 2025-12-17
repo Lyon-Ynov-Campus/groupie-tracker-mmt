@@ -165,3 +165,12 @@ func BT_Reset(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/bt", http.StatusSeeOther)
 
 }
+
+func BT_Leave(w http.ResponseWriter, r *http.Request) {
+	bt_joueurs = []BT_Joueur{}
+	Jactuel = 0
+	TourActu2 = 0
+
+	http.Redirect(w, r, "/chosegames", http.StatusSeeOther)
+
+}

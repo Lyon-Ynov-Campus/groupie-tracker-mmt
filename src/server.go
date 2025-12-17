@@ -82,7 +82,7 @@ func StartServer() {
 
 	//Handlers PetitBac
 	http.HandleFunc("/pb", PB_First)
-	http.HandleFunc("/pb_game", PB_Game) //redirect de la route a "/" aide gabriel
+	http.HandleFunc("/pb_game", PB_Game)
 	http.HandleFunc("/pb_redirectgame", PB_Redirectgame)
 	http.HandleFunc("/pb_configfin", PB_Configfin)
 	http.HandleFunc("/pb_endgame", PB_Endgame)
@@ -100,6 +100,7 @@ func StartServer() {
 	http.HandleFunc("/bt_ready", BT_Ready)
 	http.HandleFunc("/bt_scoreboard", BT_Scoreboard)
 	http.HandleFunc("/bt_reset", BT_Reset)
+	http.HandleFunc("/bt_leave", BT_Leave)
 
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))

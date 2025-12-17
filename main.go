@@ -7,7 +7,4 @@ import (
 
 func main() {
 	musica.StartServer()
-	/*go func () {
-		case <-ws.StartWSServer()
-	}()*/
 }

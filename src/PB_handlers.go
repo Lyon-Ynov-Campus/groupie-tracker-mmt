@@ -126,7 +126,7 @@ func PB_Configfin(w http.ResponseWriter, r *http.Request) {
 	if !PEC {
 		Fintour = true
 
-		http.Redirect(w, r, "/pb_fin", http.StatusSeeOther)
+		http.Redirect(w, r, "/pb_endgame", http.StatusSeeOther)
 		return
 	}
 
@@ -134,7 +134,7 @@ func PB_Configfin(w http.ResponseWriter, r *http.Request) {
 	PEC = false
 	Fintour = true
 
-	http.Redirect(w, r, "/pb_fin", http.StatusSeeOther)
+	http.Redirect(w, r, "/pb_endgame", http.StatusSeeOther)
 }
 
 func PB_Struct(w http.ResponseWriter, r *http.Request) {
