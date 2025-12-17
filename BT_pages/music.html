@@ -7,14 +7,63 @@
 </head>
 <body>
     {{ template "header" . }}
-    <h1>la musique est lancée </h1>
-    <!-- mettre api ici -->
-<form action="/bt_veriftour" method="POST">
-    <label> tape le nom de la musique jouée : </label>
-    <input type="text" name="reponse"><br>
+    <main>
+        <h1>BlindTest</h1>
+        <p>Ecoute un extrait populaire depuis Deezer et tente de deviner le titre.</p>
 
-    <input type="submit" value="valider">
-</form>
+        {{if .Error}}
+        <p style="color: crimson;">{{.Error}}</p>
+        {{end}}
+
+        {{if .Track.PreviewURL}}
+        <section>
+            <div>
+                <audio id="deezer-preview" src="{{.Track.PreviewURL}}" preload="auto" autoplay controls></audio>
+                <button id="force-play" type="button" hidden>Relancer la musique</button>
+                <p id="player-status">Lecture en cours...</p>
+                {{if .Track.CoverURL}}<img src="{{.Track.CoverURL}}" alt="Pochette du titre" style="max-width: 180px; border-radius: 8px;">{{end}}
+            </div>
+            <p style="font-size: 0.9rem; color: #666;">Extrait de 30 secondes depuis le top Deezer.</p>
+        </section>
+        {{else}}
+        <p>Aucune piste n'a pu etre chargee. Actualise la page pour relancer un extrait.</p>
+        {{end}}
+
+        <form action="/bt_veriftour" method="POST" style="margin-top: 1rem;">
+            <label>Ta reponse :</label>
+            <input type="text" name="reponse" autocomplete="off" placeholder="Titre ou artiste"><br>
+            <input type="submit" value="Valider">
+        </form>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const audio = document.getElementById('deezer-preview');
+            const playButton = document.getElementById('force-play');
+            const statusEl = document.getElementById('player-status');
+
+            if (!audio) {
+                return;
+            }
+
+            const tryPlay = () => {
+                audio.play().then(() => {
+                    statusEl.textContent = 'Lecture en cours...';
+                    playButton.hidden = true;
+                }).catch(() => {
+                    statusEl.textContent = 'Ton navigateur bloque la lecture automatique. Clique sur le bouton pour lancer la musique.';
+                    playButton.hidden = false;
+                });
+            };
+
+            playButton.addEventListener('click', tryPlay);
+            audio.addEventListener('ended', () => {
+                statusEl.textContent = "L'extrait est termine.";
+            });
+
+            tryPlay();
+        });
+    </script>
 
 </body>
 </html>

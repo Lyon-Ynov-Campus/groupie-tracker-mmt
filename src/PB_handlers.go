@@ -45,23 +45,14 @@ var Finpartie bool = false
 
 var bp_replay bool
 
-func PB_GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée grâce au random
-	if len(UsedLetters) >= len(alphabet) { //si nbr de lettres déjà utilisées (len(UserLetters)) est sup ou égal au nbr T de lettre de l'alphabet (len(alphabet))
-		UsedLetters = map[rune]bool{} //on créer une nvl table de correspondance (map) vide
-	}
-
-	var reste []rune             //création de liste des lettres restantes
-	for _, l := range alphabet { //parcours toutes les L du tabl alphabet
-		if !UsedLetters[l] { // si la L n'a pas été utilisée
-			reste = append(reste, l) // si elle est neuve on ajoute dans la slice reste
-		}
-	}
-	letter := reste[rng.Intn(len(reste))] // générateur de L au H func(tire un nbr entre 0 et la len(reste)-1 de stackoverflow)
-	UsedLetters[letter] = true
-	return letter
+func PB_First(w http.ResponseWriter, r *http.Request) {
+	bp_replay = false
+	// affiche page HTML "startparty.html" pr repère
+	tmpl := template.Must(template.ParseFiles("PB_pages/startparty.html", "./Templates/headerTmpl.html"))
+	tmpl.Execute(w, nil)
 }
 
-func PB_Test(w http.ResponseWriter, r *http.Request) { // func differente pour pas bug entre 2 appelle de func getrandomletter
+func PB_Game(w http.ResponseWriter, r *http.Request) { // func differente pour pas bug entre 2 appelle de func getrandomletter
 
 	PEC = true
 	SP = make(chan bool) //canal pr heure (stackoverflow)
@@ -92,35 +83,6 @@ func PB_Test(w http.ResponseWriter, r *http.Request) { // func differente pour p
 
 }
 
-func PB_Category(w http.ResponseWriter, r *http.Request) {
-	if Fintour {
-		Fintour = false
-		http.Redirect(w, r, "/pb_point", http.StatusSeeOther)
-		return
-	}
-
-	letterRune := PB_GetRandomLetter() //appel func tirage de lettre
-	Letter := string(letterRune)       // pr conversion rune->string
-
-	tmpl, err := template.ParseFiles("PB_pages/struct.html", "./Templates/headerTmpl.html")
-	if err != nil {
-		http.Error(w, "Erreur de chargement", http.StatusInternalServerError)
-		return
-	}
-	// vérif si template a pu être exécuté
-	err = tmpl.Execute(w, Letter) //injection dans T {{.}}
-	if err != nil {
-		http.Error(w, "Erreur d'execution", http.StatusInternalServerError)
-	}
-}
-
-func PB_TourDebut(w http.ResponseWriter, r *http.Request) {
-	bp_replay = false
-	// affiche page HTML "startparty.html" pr repère
-	tmpl := template.Must(template.ParseFiles("PB_pages/startparty.html", "./Templates/headerTmpl.html"))
-	tmpl.Execute(w, nil)
-}
-
 func PB_Redirectgame(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost { // mettre L car envoie post mais html c pas copier coller de stackoverflow internet l.16
 
@@ -135,12 +97,12 @@ func PB_Redirectgame(w http.ResponseWriter, r *http.Request) {
 			Nom: nom,
 		})
 
-		http.Redirect(w, r, "/pb_routetest", http.StatusSeeOther) //redirection sur la route /routetest
+		http.Redirect(w, r, "/pb_game", http.StatusSeeOther) //redirection sur la route /pb_game
 		return
 	}
 }
 
-func PB_TourEnd(w http.ResponseWriter, r *http.Request) {
+func PB_Configfin(w http.ResponseWriter, r *http.Request) {
 
 	r.ParseForm()
 
@@ -164,7 +126,7 @@ func PB_TourEnd(w http.ResponseWriter, r *http.Request) {
 	if !PEC {
 		Fintour = true
 
-		http.Redirect(w, r, "/pb_fin", http.StatusSeeOther)
+		http.Redirect(w, r, "/pb_endgame", http.StatusSeeOther)
 		return
 	}
 
@@ -172,33 +134,38 @@ func PB_TourEnd(w http.ResponseWriter, r *http.Request) {
 	PEC = false
 	Fintour = true
 
-	http.Redirect(w, r, "/pb_fin", http.StatusSeeOther)
+	http.Redirect(w, r, "/pb_endgame", http.StatusSeeOther)
 }
 
-func PB_TourMaxAtteint() bool { //return car qlq chose en parametre
-	return TourActu >= MaxTour
-}
-
-func PB_VerifTour(w http.ResponseWriter, r *http.Request) {
-	TourActu++
-
-	if PB_TourMaxAtteint() {
-		http.Redirect(w, r, "/pb_scoreboard", http.StatusSeeOther)
+func PB_Struct(w http.ResponseWriter, r *http.Request) {
+	if Fintour {
+		Fintour = false
+		http.Redirect(w, r, "/pb_point", http.StatusSeeOther)
 		return
 	}
-	http.Redirect(w, r, "/pb_routetest", http.StatusSeeOther)
+
+	letterRune := PB_GetRandomLetter() //appel func tirage de lettre
+	Letter := string(letterRune)       // pr conversion rune->string
+
+	tmpl, err := template.ParseFiles("PB_pages/struct.html", "./Templates/headerTmpl.html")
+	if err != nil {
+		http.Error(w, "Erreur de chargement", http.StatusInternalServerError)
+		return
+	}
+	// vérif si template a pu être exécuté
+	err = tmpl.Execute(w, Letter) //injection dans T {{.}}
+	if err != nil {
+		http.Error(w, "Erreur d'execution", http.StatusInternalServerError)
+	}
 }
 
-func PB_TourMaxAtteintFin(w http.ResponseWriter, r *http.Request) {
+func PB_Endgame(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("PB_pages/manchemax.html", "./Templates/headerTmpl.html"))
 	tmpl.Execute(w, nil)
 }
 
-func PB_Scoreboard(w http.ResponseWriter, r *http.Request) {
-	TourActu = 0
-	bp_replay = true
-	tmpl := template.Must(template.ParseFiles("PB_pages/scoreboard.html", "./Templates/headerTmpl.html"))
-	tmpl.Execute(w, pb_joueurs)
+func PB_TourMaxAtteint() bool { //return car qlq chose en parametre
+	return TourActu >= MaxTour
 }
 
 func PB_Point(w http.ResponseWriter, r *http.Request) {
@@ -233,4 +200,37 @@ func PB_RedirectPoint(w http.ResponseWriter, r *http.Request) {
 
 	tmpl := template.Must(template.ParseFiles("PB_pages/point.html", "./Templates/headerTmpl.html"))
 	tmpl.Execute(w, point)
+}
+
+func PB_VerifTour(w http.ResponseWriter, r *http.Request) {
+	TourActu++
+
+	if PB_TourMaxAtteint() {
+		http.Redirect(w, r, "/pb_scoreboard", http.StatusSeeOther)
+		return
+	}
+	http.Redirect(w, r, "/pb_game", http.StatusSeeOther)
+}
+
+func PB_Scoreboard(w http.ResponseWriter, r *http.Request) {
+	TourActu = 0
+	bp_replay = true
+	tmpl := template.Must(template.ParseFiles("PB_pages/scoreboard.html", "./Templates/headerTmpl.html"))
+	tmpl.Execute(w, pb_joueurs)
+}
+
+func PB_GetRandomLetter() rune { //la func tire une lettre aléatoire non utilisée grâce au random
+	if len(UsedLetters) >= len(alphabet) { //si nbr de lettres déjà utilisées (len(UserLetters)) est sup ou égal au nbr T de lettre de l'alphabet (len(alphabet))
+		UsedLetters = map[rune]bool{} //on créer une nvl table de correspondance (map) vide
+	}
+
+	var reste []rune             //création de liste des lettres restantes
+	for _, l := range alphabet { //parcours toutes les L du tabl alphabet
+		if !UsedLetters[l] { // si la L n'a pas été utilisée
+			reste = append(reste, l) // si elle est neuve on ajoute dans la slice reste
+		}
+	}
+	letter := reste[rng.Intn(len(reste))] // générateur de L au H func(tire un nbr entre 0 et la len(reste)-1 de stackoverflow)
+	UsedLetters[letter] = true
+	return letter
 }
