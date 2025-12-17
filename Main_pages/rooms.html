@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musica | Salles</title>
+</head>
+<body>
+    {{ template "header" . }}
+    <form action="/createroom" method="post">
+        <button type="submit">Créer une salle</button>  
+    </form>
+    <form action="/checkroomcode" method="post">
+        <label for="checkroomcode">Code de la salle :</label>
+        <input type="text" id="checkroomcode" name="checkroomcode" required>
+        <input type="submit" value="Valider">
+    </form>
+    {{ if or (eq .AccountError "Salle supprimée avec succès.") (eq .AccountError "Salle quittée avec succès.") }}
+        <p style="color:green;">{{.AccountError}}</p>
+    {{ end }}
+
+    {{ if or (eq .AccountError "Une erreur s'est produite lors de la création de la salle. Veuillez réessayer.") (eq .AccountError "Aucune salle avec ce code n'a été trouvée. Veuillez réessayer.") }}
+        <p style="color:red;">{{.AccountError}}</p>
+    {{end}}
+</body>
+</html>
